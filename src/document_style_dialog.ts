@@ -1,4 +1,11 @@
-import {Dialog, escapeText, findTarget, gettext} from "fwtoolkit"
+import {
+    AttachmentList,
+    Dialog,
+    escapeText,
+    findTarget,
+    gettext,
+    type AttachmentItem
+} from "fwtoolkit"
 
 import type {
     DocumentStyle,
@@ -17,6 +24,13 @@ export class DocumentStyleDialog {
     addedFiles: File[]
     deletedFiles: string[]
     dialog!: Dialog
+
+    private attachmentList?: AttachmentList
+    private nextAttachmentId = 0
+    private existingAttachmentIds: string[] = []
+    private addedAttachmentIds = new Map<File, string>()
+    // Filenames are host deletion keys, not unique UI identities.
+    private attachmentIdentities = new Map<string, string | File>()
 
     constructor(
         id: number,
@@ -132,19 +146,7 @@ export class DocumentStyleDialog {
                 <tr>
                     <th><h4 class="fw-tablerow-title">${gettext("Files")}</h4></th>
                     <td>
-                        <table><tbody class="document-style-files">${
-                            this.style
-                                ? `${this.style.fields.documentstylefile_set
-                                      .map(
-                                          ([url, title]) =>
-                                              `<tr>
-                                            <td><a href="${url}">${escapeText(title)}</a></td>
-                                            <td><span class="fw-link-text"><i class="fa-solid fa-trash-alt delete-document-style-file" data-filename="${escapeText(title)}"></i></span></td>
-                                        </tr>`
-                                      )
-                                      .join("<br>")}`
-                                : ""
-                        }</tbody></table>
+                        <div class="document-style-files"></div>
                         <button type="button" class="fw-media-select-button fw-button fw-light">
                             ${gettext("Add a file")}
                         </button>
@@ -153,10 +155,12 @@ export class DocumentStyleDialog {
                 </tr>
                 </tbody></table>
                 <ul class="fw-errorlist"></ul>`,
-            buttons
+            buttons,
+            onClose: () => this.destroyAttachments()
         })
 
         this.dialog.open()
+        this.mountAttachmentList()
         this.bind()
     }
 
@@ -283,6 +287,79 @@ export class DocumentStyleDialog {
         )
     }
 
+    private mountAttachmentList() {
+        this.existingAttachmentIds = (
+            this.style?.fields.documentstylefile_set ?? []
+        ).map(() => `document-style-attachment-${++this.nextAttachmentId}`)
+        this.attachmentList = new AttachmentList({
+            dom: this.dialog.dialogEl.querySelector(
+                ".document-style-files"
+            ) as HTMLElement,
+            items: this.getAttachmentItems(),
+            onRemove: item => this.removeAttachment(item.id)
+        })
+    }
+
+    private getAttachmentItems(): AttachmentItem[] {
+        const items: AttachmentItem[] = []
+        const identities = new Map<string, string | File>()
+        if (this.style) {
+            this.style.fields.documentstylefile_set.forEach(
+                ([url, title], index) => {
+                    if (this.deletedFiles.includes(title)) {
+                        return
+                    }
+                    const id = this.existingAttachmentIds[index]
+                    identities.set(id, title)
+                    items.push({id, name: title, url})
+                }
+            )
+        }
+        this.addedFiles.forEach(file => {
+            let id = this.addedAttachmentIds.get(file)
+            if (!id) {
+                id = `document-style-attachment-${++this.nextAttachmentId}`
+                this.addedAttachmentIds.set(file, id)
+            }
+            identities.set(id, file)
+            items.push({
+                id,
+                name: file.name,
+                size: file.size,
+                type: file.type || undefined
+            })
+        })
+        this.attachmentIdentities = identities
+        return items
+    }
+
+    private updateAttachmentList() {
+        this.attachmentList?.setItems(this.getAttachmentItems())
+    }
+
+    private removeAttachment(id: string) {
+        const identity = this.attachmentIdentities.get(id)
+        if (identity === undefined) {
+            return
+        }
+        if (typeof identity === "string") {
+            this.deletedFiles.push(identity)
+        } else {
+            const fileIndex = this.addedFiles.indexOf(identity)
+            if (fileIndex !== -1) {
+                this.addedFiles.splice(fileIndex, 1)
+            }
+            this.addedAttachmentIds.delete(identity)
+        }
+        this.updateAttachmentList()
+    }
+
+    private destroyAttachments() {
+        this.attachmentList?.destroy()
+        this.attachmentList = undefined
+        this.attachmentIdentities.clear()
+    }
+
     bind() {
         const mediaInputSelector = this.dialog.dialogEl.querySelector(
             ".fw-media-file-input"
@@ -290,30 +367,6 @@ export class DocumentStyleDialog {
         this.dialog.dialogEl.addEventListener("click", event => {
             const el: {target?: HTMLElement} = {}
             switch (true) {
-                case findTarget(event, ".delete-document-style-file", el): {
-                    event.preventDefault()
-                    this.deletedFiles.push(el.target!.dataset.filename!)
-                    const tr = el.target!.closest("tr")
-                    tr!.parentElement!.removeChild(tr!)
-                    break
-                }
-                case findTarget(event, ".delete-new-document-style-file", el): {
-                    event.preventDefault()
-                    const tr = el.target!.closest("tr")
-                    let count = 0,
-                        findTr: Element | null = tr
-                    while (
-                        findTr!.previousElementSibling!.classList.contains(
-                            "new-document-style-file"
-                        )
-                    ) {
-                        findTr = findTr!.previousElementSibling
-                        count++
-                    }
-                    this.addedFiles.splice(count, 1)
-                    tr!.parentElement!.removeChild(tr!)
-                    break
-                }
                 case findTarget(event, ".fw-media-select-button", el): {
                     event.preventDefault()
                     mediaInputSelector.click()
@@ -347,12 +400,7 @@ export class DocumentStyleDialog {
             }
 
             this.addedFiles.push(mediaInput)
-            this.dialog.dialogEl.querySelector(
-                ".document-style-files"
-            )!.innerHTML += `<tr class="new-document-style-file">
-                    <td>${escapeText(mediaInput.name)}</td>
-                    <td><span class="fw-link-text"><i class="fa-solid fa-trash-alt delete-new-document-style-file"></i></span></td>
-                </tr>`
+            this.updateAttachmentList()
         })
     }
 }

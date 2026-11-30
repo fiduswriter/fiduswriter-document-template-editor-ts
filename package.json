@@ -55,10 +55,10 @@
         "install-hooks": "husky"
     },
     "dependencies": {
-        "@fiduswriter/document": "^0.3.39",
+        "@fiduswriter/document": "^0.3.43",
         "downloadjs": "^1.4.7",
         "fast-deep-equal": "^3.1.3",
-        "fwtoolkit": "^0.2.31",
+        "fwtoolkit": "^1.0.0",
         "jszip": "^3.10.1",
         "prosemirror-commands": "^1.7.0",
         "prosemirror-example-setup": "^1.2.3",

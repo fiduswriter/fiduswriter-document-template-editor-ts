@@ -1,5 +1,6 @@
 import {randomHeadingId} from "@fiduswriter/document/schema/common/index"
 import type {Node, NodeType} from "prosemirror-model"
+import type {Transaction} from "prosemirror-state"
 import type {EditorView} from "prosemirror-view"
 
 import type {FidusNode} from "@fiduswriter/document"
@@ -35,7 +36,7 @@ export function addHeadingIds(
     oldState: EditorView["state"],
     newState: EditorView["state"],
     editors: Array<[HTMLElement, EditorView]>
-) {
+): Transaction | null {
     const newHeadings: Array<{pos: number; node: Node}> = [],
         usedHeadingIds: string[] = []
 
