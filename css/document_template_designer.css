@@ -13,86 +13,173 @@
     --part-toc-background-color: #985f99;
 }
 
-table td {
-    vertical-align: top;
-}
+/* ── Design-5 card-based document structure ─────────────────────────────── */
 
 .label {
     padding: 5px 0;
 }
 
-.from-container,
-.to-column,
-.trash {
-    border: 1px solid var(--cs-white-border);
-    background-color: var(--cs-white-background);
+.document-structure {
+    margin: 12px 0 20px;
+}
+
+.doc-structure-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+}
+
+.doc-structure-heading {
+    font-size: 1.1em;
+    font-weight: 600;
+}
+
+.add-part-menu {
+    position: relative;
+}
+
+.add-part-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    border: 0 none;
+    border-radius: 18px;
+    background-color: var(--cs-2-background, #e9e9e9);
+    color: var(--cs-2-text, #1c1c1c);
+    cursor: pointer;
+    font-weight: 500;
+}
+
+.add-part-button:hover {
+    background-color: var(--cs-3-background, #dedede);
+}
+
+.add-part-pulldown {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 4px);
+    z-index: 20;
+    min-width: 200px;
+}
+
+.add-part-pulldown.fw-hide,
+.part-menu.fw-hide {
+    display: none;
+}
+
+.to-column {
+    width: 100%;
+    border: 0 none;
+    background-color: transparent;
 }
 
 .to-container {
-    min-height: 500px;
+    min-height: 200px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
 }
 
 .to-column .smooth-dnd-draggable-wrapper {
     overflow: visible !important;
 }
 
-.to-column {
-    width: 650px;
-}
-
 .to-column .doc-part table td {
     border: 1px solid var(--cs-white-border);
 }
 
-.from-container {
-    width: 150px;
+/* Neutral palette container is only used as a source for cloning; hidden. */
+.from-container.fw-hide {
+    display: none !important;
 }
 
-.trash {
-    background-color: var(--cs-dark-background);
-    width: 100px;
-}
-
+/* Each part is a rounded light-grey card. */
 .doc-part-block {
-    background-color: var(--part-neutral-background-color);
-    border-bottom: 3px dotted var(--part-neutral-border-color);
-    padding: 4px;
+    position: relative;
+    background-color: var(--cs-light-background, #efefef);
+    border-radius: 12px;
+    padding: 14px 16px;
+    border: 0 none;
 }
 
-.doc-part-block[data-type="heading_part"] {
-    background-color: var(--part-heading-background-color);
+.doc-part-block.fixed {
+    opacity: 0.9;
 }
 
-.doc-part-block[data-type="contributors_part"] {
-    background-color: var(--part-contributors-background-color);
+.doc-part-block.fixed .doc-part-header {
+    color: var(--cs-5-text, #6b6b6b);
 }
 
-.doc-part-block[data-type="richtext_part"] {
-    background-color: var(--part-richtext-background-color);
+.doc-part-header {
+    cursor: grab;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    min-height: 32px;
+    padding-right: 36px;
+    position: relative;
+    font-weight: 600;
 }
 
-.doc-part[data-type="tags_part"] {
-    background-color: var(--part-tags-background-color);
+.doc-part-header .drag-handle {
+    color: var(--part-neutral-border-color, #4caf50);
+    cursor: grab;
+    display: inline-flex;
+    align-items: center;
 }
 
-.doc-part-block[data-type="table_part"] {
-    background-color: var(--part-table-background-color);
+/* The original inline Configure link is replaced by the ellipsis menu. */
+.doc-part-header .object-tools {
+    display: none;
 }
 
-.doc-part-block[data-type="table_of_contents"] {
-    background-color: var(--part-toc-background-color);
+.doc-part-header .label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-basis: 100%;
+    font-weight: 400;
+    padding: 4px 0 0;
 }
 
-.from-container .doc-part-block,
-.trash .doc-part-block {
-    height: 50px;
+.doc-part-header .label input {
+    flex: 1 1 0;
+    min-width: 80px;
 }
 
-.from-container .attrs,
-.from-container .object-tools,
-.trash .attrs,
-.trash .object-tools,
-.from-container .doc-part-header .label,
+.part-card-actions {
+    position: absolute;
+    right: 0;
+    top: 0;
+}
+
+.part-menu-button {
+    border: 0 none;
+    background-color: var(--cs-3-background, #d8d8d8);
+    color: var(--cs-5-text, #444);
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.part-menu {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 4px);
+    z-index: 30;
+    min-width: 160px;
+}
+
+.attrs {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid var(--cs-light-border, #d7d7d7);
+}
+
 .attrs.hidden {
     display: none;
 }
@@ -101,20 +188,6 @@ table td {
     display: inline-block;
     width: initial;
     float: initial;
-}
-
-.doc-part-header {
-    cursor: move; /* fallback if grab cursor is unsupported */
-    cursor: grab;
-    height: 60px;
-}
-
-.from-container .doc-part-header {
-    height: 100%;
-}
-
-.object-tools.right {
-    float: right;
 }
 
 .ProseMirror {

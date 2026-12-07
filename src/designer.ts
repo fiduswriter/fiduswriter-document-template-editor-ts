@@ -133,7 +133,41 @@ export class DocumentTemplateDesigner {
             staticUrl("css/fwtoolkit/dialog_table.css")
         ])
         this.setupInitialEditors()
+        this.decoratePartBlocks()
         this.bind()
+    }
+
+    /**
+     * Turn each structure card into a design-5 card: a drag handle, the part
+     * name, and an ellipsis menu holding Configure and (for non-fixed parts)
+     * Delete. The original inline "Configure" link is hidden via CSS/gone.
+     */
+    decoratePartBlocks() {
+        this.dom
+            .querySelectorAll(".to-container .doc-part-block")
+            .forEach(block => {
+                const header = block.querySelector(
+                    ".doc-part-header"
+                ) as HTMLElement | null
+                if (!header || header.querySelector(".part-card-actions")) {
+                    return
+                }
+                const fixed = block.classList.contains("fixed")
+                const handle = document.createElement("span")
+                handle.className = "drag-handle"
+                handle.innerHTML = '<i class="fa-solid fa-grip-vertical"></i>'
+                const actions = document.createElement("div")
+                actions.className = "part-card-actions"
+                if (!fixed) {
+                    actions.innerHTML = `<button type="button" class="part-menu-button" aria-haspopup="true" aria-label="${gettext("Options")}"><i class="fa-solid fa-ellipsis-vertical"></i></button>
+                        <div class="fw-pulldown part-menu fw-hide"><ul>
+                            <li><span class="fw-pulldown-item configure"><i class="fa-solid fa-sliders"></i> ${gettext("Configure")}</span></li>
+                            <li><span class="fw-pulldown-item delete-part"><i class="fa-solid fa-trash"></i> ${gettext("Delete")}</span></li>
+                        </ul></div>`
+                }
+                header.prepend(handle)
+                header.appendChild(actions)
+            })
     }
 
     getCurrentValue(): TemplateCurrentValue {
@@ -564,6 +598,29 @@ export class DocumentTemplateDesigner {
         })
     }
 
+    closeAddMenu() {
+        this.dom.querySelector(".add-part-pulldown")?.classList.add("fw-hide")
+    }
+
+    /** Append a new part card of the given type to the structure list. */
+    addPart(type: string) {
+        const source = this.dom.querySelector(
+            `.from-container .doc-part-block[data-type="${type}"]`
+        ) as HTMLElement | null
+        const container = this.dom.querySelector(
+            ".to-container"
+        ) as HTMLElement | null
+        if (!source || !container) {
+            return
+        }
+        const clone = source.cloneNode(true) as HTMLElement
+        clone.classList.remove("hidden")
+        container.appendChild(clone)
+        this.setupEditors(clone, type)
+        this.decoratePartBlocks()
+        clone.scrollIntoView({block: "nearest", behavior: "smooth"})
+    }
+
     setupEditors(
         el: HTMLElement,
         type: string,
@@ -723,39 +780,76 @@ export class DocumentTemplateDesigner {
     }
 
     bind() {
-        new sortable(this.dom.querySelector(".from-container") as HTMLElement, {
-            group: {
-                name: "document",
-                pull: "clone",
-                put: false
-            },
-            sort: false,
-            handle: ".doc-part-header"
-        })
-        new sortable(this.dom.querySelector(".to-container") as HTMLElement, {
-            group: {
-                name: "document",
-                pull: true,
-                put: true
-            },
-            handle: ".doc-part-header",
-            onAdd: event => {
-                this.setupEditors(event.item, event.item.dataset.type as string)
-            }
-        })
-        new sortable(this.dom.querySelector(".trash") as HTMLElement, {
-            group: {
-                name: "document",
-                put: true
-            },
-            handle: ".doc-part-header",
-            onAdd: event =>
-                event.to.removeChild(event.to.firstElementChild as HTMLElement) // Remove the item that was just added
-        })
+        const fromContainer = this.dom.querySelector(
+            ".from-container"
+        ) as HTMLElement
+        const toContainer = this.dom.querySelector(
+            ".to-container"
+        ) as HTMLElement
+        if (fromContainer) {
+            new sortable(fromContainer, {
+                group: {
+                    name: "document",
+                    pull: "clone",
+                    put: false
+                },
+                sort: false,
+                handle: ".doc-part-header"
+            })
+        }
+        if (toContainer) {
+            new sortable(toContainer, {
+                group: {
+                    name: "document",
+                    pull: true,
+                    put: true
+                },
+                handle: ".doc-part-header",
+                // The fixed Title card is the first child and must stay on top.
+                filter: ".fixed",
+                draggable: ".doc-part-block:not(.fixed)",
+                onAdd: event => {
+                    this.setupEditors(
+                        event.item,
+                        event.item.dataset.type as string
+                    )
+                },
+                onStart: () => this.closeAddMenu()
+            })
+        }
 
         this.dom.addEventListener("click", event => {
             const el: {target?: HTMLElement} = {}
             switch (true) {
+                case findTarget(event, ".add-part-button", el):
+                    event.preventDefault()
+                    this.dom
+                        .querySelector(".add-part-pulldown")!
+                        .classList.toggle("fw-hide")
+                    break
+                case findTarget(event, ".part-menu-button", el):
+                    event.preventDefault()
+                    el.target!.closest(".part-card-actions")!
+                        .querySelector(".part-menu")!
+                        .classList.toggle("fw-hide")
+                    break
+                case findTarget(event, ".add-part-item", el): {
+                    event.preventDefault()
+                    this.closeAddMenu()
+                    const type = el.target!.dataset.type as string
+                    this.addPart(type)
+                    break
+                }
+                case findTarget(event, ".doc-part-block .delete-part", el): {
+                    event.preventDefault()
+                    const block = el.target!.closest(
+                        ".doc-part-block"
+                    ) as HTMLElement
+                    if (block && !block.classList.contains("fixed")) {
+                        block.remove()
+                    }
+                    break
+                }
                 case findTarget(event, ".doc-part-block .configure", el):
                     event.preventDefault()
                     el.target!.closest(".doc-part-block")!

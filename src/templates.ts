@@ -925,34 +925,44 @@ export const documentDesignerTemplate = ({
     <tr><td>${gettext("Title")}</td><td><input type="text" class="title vTextField fw-inline" value="${escapeText(title)}"></td></tr>
     <tr><td>${gettext("ID")}</td><td><input type="text" class="import-id vTextField fw-inline" value="${escapeText(value.attrs.import_id || "")}"></td></tr>
     </tbody></table>
-    <table>
-        <thead>
-            <tr>
-                <th>${gettext("Element types")}</th>
-                <th>${gettext("Document structure")}</th>
-                <th>${gettext("Delete")}</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr>
-                <td class="from-container">
-                    ${headingTemplate({})}
-                    ${contributorsTemplate({})}
-                    ${richtextTemplate({})}
-                    ${tagsTemplate({})}
-                    ${tableTemplate({})}
-                    ${tocTemplate({})}
-                    ${separatorTemplate({})}
-                </td>
-                <td class="to-column">
-                    <div class="doc-part-block fixed" data-type="initial">${gettext("Title")}</div>
-                    <div class="to-container">${templateEditorValueTemplate({content: value.content || []})}</div>
-                </td>
-                <td class="trash">
-                </td>
-            </tr>
-        </tbody>
-    </table>
+    <div class="document-structure">
+        <div class="doc-structure-toolbar">
+            <span class="doc-structure-heading">${gettext("Document structure")}</span>
+            <div class="add-part-menu">
+                <button type="button" class="add-part-button">
+                    <i class="fa-solid fa-plus"></i> ${gettext("Add element")}
+                </button>
+                <div class="fw-pulldown add-part-pulldown fw-hide"><ul>
+                    <li><span class="fw-pulldown-item add-part-item" data-type="heading_part">${gettext("Heading")}</span></li>
+                    <li><span class="fw-pulldown-item add-part-item" data-type="contributors_part">${gettext("Namenslist")}</span></li>
+                    <li><span class="fw-pulldown-item add-part-item" data-type="richtext_part">${gettext("Richtext")}</span></li>
+                    <li><span class="fw-pulldown-item add-part-item" data-type="tags_part">${gettext("Stichworte")}</span></li>
+                    <li><span class="fw-pulldown-item add-part-item" data-type="table_part">${gettext("Table")}</span></li>
+                    <li><span class="fw-pulldown-item add-part-item" data-type="table_of_contents">${gettext("Inhaltsverzeichnis")}</span></li>
+                    <li><span class="fw-pulldown-item add-part-item" data-type="separator_part">${gettext("Separator")}</span></li>
+                </ul></div>
+            </div>
+        </div>
+        <div class="from-container fw-hide">
+            ${headingTemplate({})}
+            ${contributorsTemplate({})}
+            ${richtextTemplate({})}
+            ${tagsTemplate({})}
+            ${tableTemplate({})}
+            ${tocTemplate({})}
+            ${separatorTemplate({})}
+        </div>
+        <div class="to-column">
+            <div class="to-container">
+                <div class="doc-part-block fixed" data-type="initial">
+                    <div class="doc-part-header">
+                        ${gettext("Title")}
+                    </div>
+                </div>
+                ${templateEditorValueTemplate({content: value.content || []})}
+            </div>
+        </div>
+    </div>
     <table class="fw-data-table">
         <thead>
             <tr>
