@@ -16,7 +16,7 @@ import {
     ContributorsPartView,
     TagsPartView
 } from "@fiduswriter/document/state_plugins"
-import {ensureCSS, findTarget, gettext, staticUrl} from "fwtoolkit"
+import {DialogTabs, ensureCSS, findTarget, gettext, staticUrl} from "fwtoolkit"
 
 import {DocumentStyleDialog} from "./document_style_dialog.js"
 import {ExportTemplateDialog} from "./export_template_dialog.js"
@@ -130,25 +130,33 @@ export class DocumentTemplateDesigner {
     }
 
     init() {
-        this.dom.innerHTML = this.tabs
-            ? documentDesignerTabs({
-                  id: this.id,
-                  title: this.title,
-                  value: this.value,
-                  documentStyles: this.documentStyles,
-                  exportTemplates: this.exportTemplates,
-                  citationStyles: this.citationStyles,
-                  manageStylesAndTemplates: this.manageStylesAndTemplates
-              }).html
-            : documentDesignerTemplate({
-                  id: this.id,
-                  title: this.title,
-                  value: this.value,
-                  documentStyles: this.documentStyles,
-                  exportTemplates: this.exportTemplates,
-                  citationStyles: this.citationStyles,
-                  manageStylesAndTemplates: this.manageStylesAndTemplates
-              })
+        if (this.tabs) {
+            const {tabs, html} = documentDesignerTabs({
+                id: this.id,
+                title: this.title,
+                value: this.value,
+                documentStyles: this.documentStyles,
+                exportTemplates: this.exportTemplates,
+                citationStyles: this.citationStyles,
+                manageStylesAndTemplates: this.manageStylesAndTemplates
+            })
+            this.dom.innerHTML = html
+            // Switching tabs is what hides the inactive panels; without
+            // bind() every section stays visible, stacked below the first.
+            new DialogTabs(tabs, {containerId: "fw-designer-tabs"}).bind(
+                this.dom
+            )
+        } else {
+            this.dom.innerHTML = documentDesignerTemplate({
+                id: this.id,
+                title: this.title,
+                value: this.value,
+                documentStyles: this.documentStyles,
+                exportTemplates: this.exportTemplates,
+                citationStyles: this.citationStyles,
+                manageStylesAndTemplates: this.manageStylesAndTemplates
+            })
+        }
         ensureCSS([
             staticUrl("css/fwtoolkit/common.css"),
             staticUrl("css/fwtoolkit/dialog.css"),

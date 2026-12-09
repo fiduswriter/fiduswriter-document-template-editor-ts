@@ -256,6 +256,29 @@ describe("DocumentTemplateDesigner structure cards", () => {
         expect(dom.querySelector(".add-part-pulldown")).not.toBeNull()
     })
 
+    test("the tabbed designer hides inactive tab panels", () => {
+        const {dom} = createDesigner(undefined, {tabs: true})
+
+        const panels = Array.from(
+            dom.querySelectorAll<HTMLElement>(".fw-tab-content")
+        )
+        expect(panels).toHaveLength(3)
+        // Only the first tab's panel is visible; the others must be
+        // hidden by DialogTabs.bind() during init.
+        expect(panels[0].style.display).not.toBe("none")
+        expect(panels[1].style.display).toBe("none")
+        expect(panels[2].style.display).toBe("none")
+
+        // Clicking the second tab link shows its panel and hides the rest.
+        const links = dom.querySelectorAll<HTMLElement>(
+            ".fw-tabs-nav .fw-tab-link a"
+        )
+        links[1].click()
+        expect(panels[0].style.display).toBe("none")
+        expect(panels[1].style.display).not.toBe("none")
+        expect(panels[2].style.display).toBe("none")
+    })
+
     test("getCurrentValue round-trips a section's settings", () => {
         const {designer} = createDesigner()
         const result = designer.getCurrentValue()
