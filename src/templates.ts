@@ -1,7 +1,7 @@
 import type {FidusNode} from "@fiduswriter/document"
 import {CATS} from "@fiduswriter/document/schema/i18n"
 import {LANGUAGES, PAPER_SIZES} from "@fiduswriter/document/schema/const"
-import {escapeText, gettext} from "fwtoolkit"
+import {DialogTabs, escapeText, gettext, type DialogTab} from "fwtoolkit"
 
 import type {
     ContributorIdType,
@@ -903,36 +903,33 @@ export const exportTemplatesTemplate = ({
     ${gettext("Add new export template")}
 </button>`
 
-export const documentDesignerTemplate = ({
-    id,
+/**
+ * The "Basic information" tab: the title and the import ID.
+ */
+export const basisSection = ({
     value,
-    title,
-    documentStyles,
-    exportTemplates,
-    citationStyles,
-    manageStylesAndTemplates = true
+    title
 }: {
-    id: number
     value: DocumentTemplateValue
     title: string
-    documentStyles: StyleLike[]
-    exportTemplates: StyleLike[]
-    citationStyles: Record<string, string>
-    /** Show the document style / export template management rows. */
-    manageStylesAndTemplates?: boolean
 }) =>
     `<table class="title-id"><tbody>
     <tr><td>${gettext("Title")}</td><td><input type="text" class="title vTextField fw-inline" value="${escapeText(title)}"></td></tr>
     <tr><td>${gettext("ID")}</td><td><input type="text" class="import-id vTextField fw-inline" value="${escapeText(value.attrs.import_id || "")}"></td></tr>
-    </tbody></table>
-    <div class="document-structure">
+    </tbody></table>`
+
+/**
+ * The "Document structure" tab: the part cards and the element palette.
+ */
+export const structureSection = ({value}: {value: DocumentTemplateValue}) =>
+    `<div class="document-structure">
         <div class="doc-structure-toolbar">
             <span class="doc-structure-heading">${gettext("Document structure")}</span>
             <div class="add-part-menu">
-                <button type="button" class="add-part-button">
+                <button type="button" class="add-part-button" aria-haspopup="true" aria-expanded="false">
                     <i class="fa-solid fa-plus"></i> ${gettext("Add element")}
                 </button>
-                <div class="fw-pulldown add-part-pulldown fw-hide"><ul>
+                <div class="fw-pulldown add-part-pulldown"><ul>
                     <li><span class="fw-pulldown-item add-part-item" data-type="heading_part">${gettext("Heading")}</span></li>
                     <li><span class="fw-pulldown-item add-part-item" data-type="contributors_part">${gettext("Namenslist")}</span></li>
                     <li><span class="fw-pulldown-item add-part-item" data-type="richtext_part">${gettext("Richtext")}</span></li>
@@ -943,7 +940,7 @@ export const documentDesignerTemplate = ({
                 </ul></div>
             </div>
         </div>
-        <div class="from-container fw-hide">
+        <div class="from-container">
             ${headingTemplate({})}
             ${contributorsTemplate({})}
             ${richtextTemplate({})}
@@ -962,8 +959,28 @@ export const documentDesignerTemplate = ({
                 ${templateEditorValueTemplate({content: value.content || []})}
             </div>
         </div>
-    </div>
-    <table class="fw-data-table">
+    </div>`
+
+/**
+ * The "Settings/value" tab: the template settings.
+ */
+export const settingsSection = ({
+    id,
+    value,
+    documentStyles,
+    exportTemplates,
+    citationStyles,
+    manageStylesAndTemplates = true
+}: {
+    id: number
+    value: DocumentTemplateValue
+    documentStyles: StyleLike[]
+    exportTemplates: StyleLike[]
+    citationStyles: Record<string, string>
+    /** Show the document style / export template management rows. */
+    manageStylesAndTemplates?: boolean
+}) =>
+    `<table class="fw-data-table">
         <thead>
             <tr>
                 <th>${gettext("Setting")}</th>
@@ -1077,3 +1094,87 @@ export const documentDesignerTemplate = ({
             }
         </tbody>
     </table>`
+
+export interface DocumentDesignerTemplateOptions {
+    id: number
+    value: DocumentTemplateValue
+    title: string
+    documentStyles: StyleLike[]
+    exportTemplates: StyleLike[]
+    citationStyles: Record<string, string>
+    /** Show the document style / export template management rows. */
+    manageStylesAndTemplates?: boolean
+}
+
+/**
+ * The designer rendered as three tabs (boards 61–64).
+ *
+ * The tabs are a pure presentation change: the panes keep the input classes
+ * (`.title`, `.import-id`) and the hooks (`.to-container`,
+ * `.from-container`, `.add-part-pulldown`) the designer relies on.
+ */
+export const documentDesignerTabs = ({
+    id,
+    value,
+    title,
+    documentStyles,
+    exportTemplates,
+    citationStyles,
+    manageStylesAndTemplates = true
+}: DocumentDesignerTemplateOptions): {tabs: DialogTab[]; html: string} => {
+    const tabs: DialogTab[] = [
+        {
+            id: "fw-designer-tab-basis",
+            title: gettext("Basic information"),
+            template: () => basisSection({value, title})
+        },
+        {
+            id: "fw-designer-tab-structure",
+            title: gettext("Document structure"),
+            template: () => structureSection({value})
+        },
+        {
+            id: "fw-designer-tab-settings",
+            title: gettext("Settings/value"),
+            template: () =>
+                settingsSection({
+                    id,
+                    value,
+                    documentStyles,
+                    exportTemplates,
+                    citationStyles,
+                    manageStylesAndTemplates
+                })
+        }
+    ]
+    const dialogTabs = new DialogTabs(tabs, {
+        containerId: "fw-designer-tabs"
+    })
+    return {tabs, html: dialogTabs.render()}
+}
+
+/**
+ * The designer without tabs.
+ *
+ * Kept for hosts that render the designer inline (the Django admin change
+ * form).
+ */
+export const documentDesignerTemplate = ({
+    id,
+    value,
+    title,
+    documentStyles,
+    exportTemplates,
+    citationStyles,
+    manageStylesAndTemplates = true
+}: DocumentDesignerTemplateOptions): string =>
+    `${basisSection({value, title})}
+    ${structureSection({value})}
+    ${settingsSection({
+        id,
+        value,
+        documentStyles,
+        exportTemplates,
+        citationStyles,
+        manageStylesAndTemplates
+    })}`

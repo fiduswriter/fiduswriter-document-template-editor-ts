@@ -124,7 +124,10 @@ export class DocumentTemplateAdmin {
             ((this.templateExtras as TemplateExtras).export_templates ||
                 []) as ExportTemplate[],
             document.getElementById("template-editor") as HTMLElement,
-            this.documentTemplateApi
+            this.documentTemplateApi,
+            // The admin has no dialog chrome, so the designer renders its
+            // three tabs inline.
+            {tabs: true}
         )
         this.templateDesigner.init()
     }

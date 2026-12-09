@@ -35,6 +35,7 @@ import {
 import {
     bibliographyHeaderTemplate,
     citationstyleTemplate,
+    documentDesignerTabs,
     documentDesignerTemplate,
     documentStylesTemplate,
     exportTemplatesTemplate,
@@ -62,6 +63,12 @@ export interface DesignerOptions {
      * purely for the drag & drop document structure. Defaults to `true`.
      */
     manageStylesAndTemplates?: boolean
+    /**
+     * Whether to render the designer as three tabs ("Basic information",
+     * "Document structure", "Settings/value") instead of one long form.
+     * Defaults to `false`; the Django admin uses the inline form.
+     */
+    tabs?: boolean
 }
 
 export class DocumentTemplateDesigner {
@@ -74,9 +81,10 @@ export class DocumentTemplateDesigner {
     dom: HTMLElement
     documentTemplateApi: DocumentTemplateApi
     manageStylesAndTemplates: boolean
+    tabs: boolean
 
     editors: Array<[HTMLElement, EditorView]>
-    listeners: {onScroll: () => void}
+    listeners: {onScroll: () => void; onDocumentClick: (event: Event) => void}
 
     constructor(
         id: number,
@@ -102,26 +110,49 @@ export class DocumentTemplateDesigner {
         this.dom = dom
         this.documentTemplateApi = documentTemplateApi
         this.manageStylesAndTemplates = options.manageStylesAndTemplates ?? true
+        this.tabs = options.tabs ?? false
 
         this.editors = []
         this.listeners = {
-            onScroll: debounced(200, () => this.onScroll())
+            onScroll: debounced(200, () => this.onScroll()),
+            onDocumentClick: (event: Event) => {
+                const target = event.target as Element | null
+                if (
+                    target?.closest(
+                        ".part-menu-button, .add-part-button, .part-menu, .add-part-pulldown"
+                    )
+                ) {
+                    return
+                }
+                this.closeMenus()
+            }
         }
     }
 
     init() {
-        this.dom.innerHTML = documentDesignerTemplate({
-            id: this.id,
-            title: this.title,
-            value: this.value,
-            documentStyles: this.documentStyles,
-            exportTemplates: this.exportTemplates,
-            citationStyles: this.citationStyles,
-            manageStylesAndTemplates: this.manageStylesAndTemplates
-        })
+        this.dom.innerHTML = this.tabs
+            ? documentDesignerTabs({
+                  id: this.id,
+                  title: this.title,
+                  value: this.value,
+                  documentStyles: this.documentStyles,
+                  exportTemplates: this.exportTemplates,
+                  citationStyles: this.citationStyles,
+                  manageStylesAndTemplates: this.manageStylesAndTemplates
+              }).html
+            : documentDesignerTemplate({
+                  id: this.id,
+                  title: this.title,
+                  value: this.value,
+                  documentStyles: this.documentStyles,
+                  exportTemplates: this.exportTemplates,
+                  citationStyles: this.citationStyles,
+                  manageStylesAndTemplates: this.manageStylesAndTemplates
+              })
         ensureCSS([
             staticUrl("css/fwtoolkit/common.css"),
             staticUrl("css/fwtoolkit/dialog.css"),
+            staticUrl("css/fwtoolkit/pulldown.css"),
             staticUrl("css/prosemirror.css"),
             staticUrl("css/prosemirror-menu.css"),
             staticUrl("css/prosemirror-example-setup.css"),
@@ -140,7 +171,10 @@ export class DocumentTemplateDesigner {
     /**
      * Turn each structure card into a design-5 card: a drag handle, the part
      * name, and an ellipsis menu holding Configure and (for non-fixed parts)
-     * Delete. The original inline "Configure" link is hidden via CSS/gone.
+     * Delete. The original inline "Configure" link is hidden via CSS.
+     *
+     * The fixed Title card is neither draggable nor configurable, so it gets
+     * neither a grip nor a menu.
      */
     decoratePartBlocks() {
         this.dom
@@ -149,25 +183,43 @@ export class DocumentTemplateDesigner {
                 const header = block.querySelector(
                     ".doc-part-header"
                 ) as HTMLElement | null
-                if (!header || header.querySelector(".part-card-actions")) {
+                if (!header) {
                     return
                 }
-                const fixed = block.classList.contains("fixed")
-                const handle = document.createElement("span")
-                handle.className = "drag-handle"
-                handle.innerHTML = '<i class="fa-solid fa-grip-vertical"></i>'
+                if (block.classList.contains("fixed")) {
+                    return
+                }
+                this.addDragHandle(header)
+                if (header.querySelector(".part-card-actions")) {
+                    return
+                }
                 const actions = document.createElement("div")
                 actions.className = "part-card-actions"
-                if (!fixed) {
-                    actions.innerHTML = `<button type="button" class="part-menu-button" aria-haspopup="true" aria-label="${gettext("Options")}"><i class="fa-solid fa-ellipsis-vertical"></i></button>
-                        <div class="fw-pulldown part-menu fw-hide"><ul>
-                            <li><span class="fw-pulldown-item configure"><i class="fa-solid fa-sliders"></i> ${gettext("Configure")}</span></li>
+                // Only parts with a settings panel (`.attrs`) can be
+                // configured. The separator has none.
+                const configurable = Boolean(block.querySelector(".attrs"))
+                actions.innerHTML = `<button type="button" class="part-menu-button" aria-haspopup="true" aria-expanded="false" aria-label="${gettext("Options")}"><i class="fa-solid fa-ellipsis-vertical"></i></button>
+                        <div class="fw-pulldown part-menu"><ul>
+                            ${
+                                configurable
+                                    ? `<li><span class="fw-pulldown-item configure"><i class="fa-solid fa-sliders"></i> ${gettext("Configure")}</span></li>`
+                                    : ""
+                            }
                             <li><span class="fw-pulldown-item delete-part"><i class="fa-solid fa-trash"></i> ${gettext("Delete")}</span></li>
                         </ul></div>`
-                }
-                header.prepend(handle)
                 header.appendChild(actions)
             })
+    }
+
+    /** Add the drag grip to a card header, unless it already has one. */
+    addDragHandle(header: HTMLElement) {
+        if (header.querySelector(".drag-handle")) {
+            return
+        }
+        const handle = document.createElement("span")
+        handle.className = "drag-handle"
+        handle.innerHTML = '<i class="fa-solid fa-grip-vertical"></i>'
+        header.prepend(handle)
     }
 
     getCurrentValue(): TemplateCurrentValue {
@@ -598,8 +650,43 @@ export class DocumentTemplateDesigner {
         })
     }
 
+    /**
+     * Close every open pulldown menu of the designer.
+     *
+     * @param except A menu that should stay open.
+     */
+    closeMenus(except?: Element | null) {
+        this.dom.querySelectorAll(".fw-pulldown.fw-open").forEach(menu => {
+            if (except && menu.contains(except)) {
+                return
+            }
+            menu.classList.remove("fw-open")
+            const button = menu.parentElement?.querySelector(
+                ".part-menu-button, .add-part-button"
+            )
+            button?.setAttribute("aria-expanded", "false")
+        })
+    }
+
+    /**
+     * Open a pulldown menu and close all others. Menus follow the fwtoolkit
+     * contract: they are hidden by default and shown with the `fw-open` class.
+     */
+    openMenu(menu: Element) {
+        const wasOpen = menu.classList.contains("fw-open")
+        this.closeMenus()
+        if (wasOpen) {
+            return
+        }
+        menu.classList.add("fw-open")
+        const button = menu.parentElement?.querySelector(
+            ".part-menu-button, .add-part-button"
+        )
+        button?.setAttribute("aria-expanded", "true")
+    }
+
     closeAddMenu() {
-        this.dom.querySelector(".add-part-pulldown")?.classList.add("fw-hide")
+        this.closeMenus()
     }
 
     /** Append a new part card of the given type to the structure list. */
@@ -777,6 +864,7 @@ export class DocumentTemplateDesigner {
     close() {
         this.dom.innerHTML = ""
         document.removeEventListener("scroll", this.listeners.onScroll)
+        document.removeEventListener("click", this.listeners.onDocumentClick)
     }
 
     bind() {
@@ -787,6 +875,8 @@ export class DocumentTemplateDesigner {
             ".to-container"
         ) as HTMLElement
         if (fromContainer) {
+            // The palette is a clone source: its cards are never dragged
+            // themselves, so the header is a fine handle here.
             new sortable(fromContainer, {
                 group: {
                     name: "document",
@@ -804,7 +894,9 @@ export class DocumentTemplateDesigner {
                     pull: true,
                     put: true
                 },
-                handle: ".doc-part-header",
+                // Only the grip starts a drag. The header also holds the ID
+                // and title inputs, which must stay typeable.
+                handle: ".drag-handle",
                 // The fixed Title card is the first child and must stay on top.
                 filter: ".fixed",
                 draggable: ".doc-part-block:not(.fixed)",
@@ -813,6 +905,7 @@ export class DocumentTemplateDesigner {
                         event.item,
                         event.item.dataset.type as string
                     )
+                    this.decoratePartBlocks()
                 },
                 onStart: () => this.closeAddMenu()
             })
@@ -823,15 +916,17 @@ export class DocumentTemplateDesigner {
             switch (true) {
                 case findTarget(event, ".add-part-button", el):
                     event.preventDefault()
-                    this.dom
-                        .querySelector(".add-part-pulldown")!
-                        .classList.toggle("fw-hide")
+                    this.openMenu(
+                        this.dom.querySelector(".add-part-pulldown") as Element
+                    )
                     break
                 case findTarget(event, ".part-menu-button", el):
                     event.preventDefault()
-                    el.target!.closest(".part-card-actions")!
-                        .querySelector(".part-menu")!
-                        .classList.toggle("fw-hide")
+                    this.openMenu(
+                        el
+                            .target!.closest(".part-card-actions")!
+                            .querySelector(".part-menu") as Element
+                    )
                     break
                 case findTarget(event, ".add-part-item", el): {
                     event.preventDefault()
@@ -842,6 +937,7 @@ export class DocumentTemplateDesigner {
                 }
                 case findTarget(event, ".doc-part-block .delete-part", el): {
                     event.preventDefault()
+                    this.closeMenus()
                     const block = el.target!.closest(
                         ".doc-part-block"
                     ) as HTMLElement
@@ -850,12 +946,15 @@ export class DocumentTemplateDesigner {
                     }
                     break
                 }
-                case findTarget(event, ".doc-part-block .configure", el):
+                case findTarget(event, ".doc-part-block .configure", el): {
                     event.preventDefault()
-                    el.target!.closest(".doc-part-block")!
-                        .querySelector(".attrs")!
-                        .classList.toggle("hidden")
+                    this.closeMenus()
+                    const attrs = el
+                        .target!.closest(".doc-part-block")!
+                        .querySelector(".attrs")
+                    attrs?.classList.toggle("hidden")
                     break
+                }
                 case findTarget(
                     event,
                     ".bibliography-header-value .fa-plus-circle",
@@ -957,6 +1056,7 @@ export class DocumentTemplateDesigner {
         })
 
         document.addEventListener("scroll", this.listeners.onScroll)
+        document.addEventListener("click", this.listeners.onDocumentClick)
 
         this.dom
             .querySelector(".languages-value")!

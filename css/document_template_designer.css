@@ -15,6 +15,20 @@
 
 /* ── Design-5 card-based document structure ─────────────────────────────── */
 
+/* The tabbed presentation (boards 61–64): the three panes share the width
+   of the card area and the settings table gets some breathing room. */
+#fw-designer-tabs .fw-tab-content {
+    padding-top: 12px;
+}
+
+#fw-designer-tabs .fw-tab-content.fw-tabs-panel .title-id {
+    width: 100%;
+}
+
+#fw-designer-tabs .fw-tab-content.fw-tabs-panel .fw-data-table {
+    width: 100%;
+}
+
 .label {
     padding: 5px 0;
 }
@@ -64,9 +78,17 @@
     min-width: 200px;
 }
 
-.add-part-pulldown.fw-hide,
-.part-menu.fw-hide {
+/* Pulldown menus follow fwtoolkit's contract: they are hidden until the
+   `fw-open` class is added. The rules are repeated here so that the menus
+   also work in hosts that do not load fwtoolkit's pulldown.css. */
+.add-part-pulldown,
+.part-menu {
     display: none;
+}
+
+.add-part-pulldown.fw-open,
+.part-menu.fw-open {
+    display: block;
 }
 
 .to-column {
@@ -91,7 +113,7 @@
 }
 
 /* Neutral palette container is only used as a source for cloning; hidden. */
-.from-container.fw-hide {
+.from-container {
     display: none !important;
 }
 
@@ -113,7 +135,6 @@
 }
 
 .doc-part-header {
-    cursor: grab;
     display: flex;
     align-items: center;
     flex-wrap: wrap;
