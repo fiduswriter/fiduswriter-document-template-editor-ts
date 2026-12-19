@@ -4,10 +4,9 @@
 #
 msgid ""
 msgstr ""
-"Language: nl\n"
 "Content-Type: text/plain; charset=UTF-8\n"
+"Language: nl\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-
 msgid "(comma+line break), "
 msgstr "(komma+regeleinde), "
 
@@ -24,15 +23,16 @@ msgid "A file with the same name exists already."
 msgstr "Er bestaat al een bestand met dezelfde naam."
 
 msgid "A slug can only contain letters, numbers, hyphens and underscores."
-msgstr ""
-"\"Een slug mag alleen letters, cijfers, koppeltekens en onderstrepingstekens"
-" \"bevatten.\""
+msgstr "\"Een slug mag alleen letters, cijfers, koppeltekens en onderstrepingstekens \"bevatten.\""
 
 msgid "Abstract"
 msgstr "Abstract"
 
 msgid "Add a file"
 msgstr "Voeg een bestand toe"
+
+msgid "Add element"
+msgstr ""
 
 msgid "Add new document style"
 msgstr "Voeg een nieuwe documentstijl toe"
@@ -72,6 +72,9 @@ msgstr "Beschikbare talen"
 
 msgid "Available Tags"
 msgstr "Beschikbare labels"
+
+msgid "Basic information"
+msgstr ""
 
 msgid "Bibliography block"
 msgstr "Bibliografie blok"
@@ -193,9 +196,6 @@ msgstr "Download geselecteerd als FIDUSTEMPLATE"
 msgid "Editors"
 msgstr "Redacteuren"
 
-msgid "Element types"
-msgstr "Elementtypen"
-
 msgid "Else"
 msgstr "Anders"
 
@@ -304,6 +304,9 @@ msgstr "Kolom erna invoegen"
 msgid "Insert column before"
 msgstr "Kolom ervoor invoegen"
 
+msgid "Insert part after this one"
+msgstr ""
+
 msgid "Insert row after"
 msgstr "Rij erna invoegen"
 
@@ -367,8 +370,8 @@ msgstr "Methoden/Methodologie/Procedures"
 msgid "Missing tags"
 msgstr "Ontbrekende tags"
 
-msgid "Namelist"
-msgstr "Namenlijst"
+msgid "Name list"
+msgstr ""
 
 msgid "None"
 msgstr "Geen"
@@ -388,6 +391,9 @@ msgstr "Optioneel, niet standaard weergegeven"
 msgid "Optional, shown by default"
 msgstr "Optioneel, standaard weergegeven"
 
+msgid "Options"
+msgstr ""
+
 msgid "Ordered list"
 msgstr "Bestelde lijst"
 
@@ -406,8 +412,8 @@ msgstr "Resultaten/verklaring van bevindingen"
 msgid "Reviewers"
 msgstr "Recensenten"
 
-msgid "Richtext"
-msgstr "Richttekst"
+msgid "Rich text"
+msgstr ""
 
 msgid "Save"
 msgstr "Opslaan"
@@ -426,6 +432,9 @@ msgstr "Scheidingsteken"
 
 msgid "Setting"
 msgstr "Instelling"
+
+msgid "Settings/value"
+msgstr ""
 
 msgid "Slug"
 msgstr "Naaktslak"
@@ -466,6 +475,9 @@ msgstr "Syntaxis: %s"
 msgid "Table"
 msgstr "Tabel"
 
+msgid "Table of contents"
+msgstr ""
+
 msgid "Table of Contents"
 msgstr "Inhoudsopgave"
 
@@ -494,14 +506,10 @@ msgid "The uploaded file does not appear to be a Fidus Writer file."
 msgstr "Het geüploade bestand lijkt geen Fidus Writer-bestand te zijn.\""
 
 msgid "The uploaded file does not appear to be a Fidus Writer Template file."
-msgstr ""
-"\"Het geüploade bestand lijkt geen Fidus Writer-sjabloonbestand te zijn.\""
+msgstr "\"Het geüploade bestand lijkt geen Fidus Writer-sjabloonbestand te zijn.\""
 
-msgid ""
-"The uploaded file does not appear to be of the version used on this server: "
-msgstr ""
-"Het geüploade bestand lijkt niet de versie te zijn die op deze server wordt "
-"gebruikt: "
+msgid "The uploaded file does not appear to be of the version used on this server: "
+msgstr "Het geüploade bestand lijkt niet de versie te zijn die op deze server wordt gebruikt: "
 
 msgid "Title"
 msgstr "Titel"
@@ -547,3 +555,4 @@ msgstr "Waarde"
 
 msgid "You need to upload a template file in ODT or DOCX format."
 msgstr "U moet een sjabloonbestand in ODT- of DOCX-indeling uploaden."
+

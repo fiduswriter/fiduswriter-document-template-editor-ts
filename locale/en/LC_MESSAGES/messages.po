@@ -4,10 +4,9 @@
 #
 msgid ""
 msgstr ""
-"Language: en\n"
 "Content-Type: text/plain; charset=UTF-8\n"
+"Language: en\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-
 msgid "(comma+line break), "
 msgstr "(comma+line break), "
 
@@ -31,6 +30,9 @@ msgstr "Abstract"
 
 msgid "Add a file"
 msgstr "Add a file"
+
+msgid "Add element"
+msgstr ""
 
 msgid "Add new document style"
 msgstr "Add new document style"
@@ -70,6 +72,9 @@ msgstr "Available languages"
 
 msgid "Available Tags"
 msgstr "Available Tags"
+
+msgid "Basic information"
+msgstr ""
 
 msgid "Bibliography block"
 msgstr "Bibliography block"
@@ -191,9 +196,6 @@ msgstr "Download selected as FIDUSTEMPLATE"
 msgid "Editors"
 msgstr "Editors"
 
-msgid "Element types"
-msgstr "Element types"
-
 msgid "Else"
 msgstr "Else"
 
@@ -302,6 +304,9 @@ msgstr "Insert column after"
 msgid "Insert column before"
 msgstr "Insert column before"
 
+msgid "Insert part after this one"
+msgstr ""
+
 msgid "Insert row after"
 msgstr "Insert row after"
 
@@ -365,8 +370,8 @@ msgstr "Methods/Methodology/Procedures"
 msgid "Missing tags"
 msgstr "Missing tags"
 
-msgid "Namelist"
-msgstr "Namelist"
+msgid "Name list"
+msgstr ""
 
 msgid "None"
 msgstr "None"
@@ -386,6 +391,9 @@ msgstr "Optional, not shown by default"
 msgid "Optional, shown by default"
 msgstr "Optional, shown by default"
 
+msgid "Options"
+msgstr ""
+
 msgid "Ordered list"
 msgstr "Ordered list"
 
@@ -404,8 +412,8 @@ msgstr "Results/Statement of Findings"
 msgid "Reviewers"
 msgstr "Reviewers"
 
-msgid "Richtext"
-msgstr "Richtext"
+msgid "Rich text"
+msgstr ""
 
 msgid "Save"
 msgstr "Save"
@@ -424,6 +432,9 @@ msgstr "Separator"
 
 msgid "Setting"
 msgstr "Setting"
+
+msgid "Settings/value"
+msgstr ""
 
 msgid "Slug"
 msgstr "Slug"
@@ -464,6 +475,9 @@ msgstr "Syntax: %s"
 msgid "Table"
 msgstr "Table"
 
+msgid "Table of contents"
+msgstr ""
+
 msgid "Table of Contents"
 msgstr "Table of Contents"
 
@@ -494,10 +508,8 @@ msgstr "The uploaded file does not appear to be a Fidus Writer file.\""
 msgid "The uploaded file does not appear to be a Fidus Writer Template file."
 msgstr "The uploaded file does not appear to be a Fidus Writer Template file.\""
 
-msgid ""
-"The uploaded file does not appear to be of the version used on this server: "
-msgstr ""
-"The uploaded file does not appear to be of the version used on this server: "
+msgid "The uploaded file does not appear to be of the version used on this server: "
+msgstr "The uploaded file does not appear to be of the version used on this server: "
 
 msgid "Title"
 msgstr "Title"
@@ -543,3 +555,4 @@ msgstr "Value"
 
 msgid "You need to upload a template file in ODT or DOCX format."
 msgstr "You need to upload a template file in ODT or DOCX format."
+

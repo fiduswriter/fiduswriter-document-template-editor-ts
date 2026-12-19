@@ -4,10 +4,9 @@
 #
 msgid ""
 msgstr ""
-"Language: nb\n"
 "Content-Type: text/plain; charset=UTF-8\n"
+"Language: nb\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-
 msgid "(comma+line break), "
 msgstr "(komma+linjeskift), "
 
@@ -24,15 +23,16 @@ msgid "A file with the same name exists already."
 msgstr "Det finnes allerede en fil med samme navn."
 
 msgid "A slug can only contain letters, numbers, hyphens and underscores."
-msgstr ""
-"\"En URL-nøkkel kan bare inneholde bokstaver, tall, bindestreker og "
-"\"understreker.\""
+msgstr "\"En URL-nøkkel kan bare inneholde bokstaver, tall, bindestreker og \"understreker.\""
 
 msgid "Abstract"
 msgstr "Abstrakt"
 
 msgid "Add a file"
 msgstr "Legg til en fil"
+
+msgid "Add element"
+msgstr ""
 
 msgid "Add new document style"
 msgstr "Legg til ny dokumentstil"
@@ -72,6 +72,9 @@ msgstr "Tilgjengelige språk"
 
 msgid "Available Tags"
 msgstr "Tilgjengelige tagger"
+
+msgid "Basic information"
+msgstr ""
 
 msgid "Bibliography block"
 msgstr "Bibliografiblokk"
@@ -193,9 +196,6 @@ msgstr "Nedlasting valgt som FIDUSTEMPLATE"
 msgid "Editors"
 msgstr "Redaktører"
 
-msgid "Element types"
-msgstr "Elementtyper"
-
 msgid "Else"
 msgstr "Ellers"
 
@@ -304,6 +304,9 @@ msgstr "Sett inn kolonne etter"
 msgid "Insert column before"
 msgstr "Sett inn kolonne før"
 
+msgid "Insert part after this one"
+msgstr ""
+
 msgid "Insert row after"
 msgstr "Sett inn rad etter"
 
@@ -367,8 +370,8 @@ msgstr "Metoder/metodikk/prosedyrer"
 msgid "Missing tags"
 msgstr "Mangler tagger"
 
-msgid "Namelist"
-msgstr "Navneliste"
+msgid "Name list"
+msgstr ""
 
 msgid "None"
 msgstr "Ingen"
@@ -388,6 +391,9 @@ msgstr "Valgfritt, ikke vist som standard"
 msgid "Optional, shown by default"
 msgstr "Valgfritt, vist som standard"
 
+msgid "Options"
+msgstr ""
+
 msgid "Ordered list"
 msgstr "Bestilt liste"
 
@@ -406,8 +412,8 @@ msgstr "Resultater/uttalelse av funn"
 msgid "Reviewers"
 msgstr "Anmeldere"
 
-msgid "Richtext"
-msgstr "Richtekst"
+msgid "Rich text"
+msgstr ""
 
 msgid "Save"
 msgstr "Lagre"
@@ -426,6 +432,9 @@ msgstr "Skilletegn"
 
 msgid "Setting"
 msgstr "Innstilling"
+
+msgid "Settings/value"
+msgstr ""
 
 msgid "Slug"
 msgstr "URL-nøkkel"
@@ -466,6 +475,9 @@ msgstr "Syntaks: %s"
 msgid "Table"
 msgstr "Bord"
 
+msgid "Table of contents"
+msgstr ""
+
 msgid "Table of Contents"
 msgstr "Innholdsfortegnelse"
 
@@ -496,11 +508,8 @@ msgstr "Den opplastede filen ser ikke ut til å være en Fidus Writer-fil.\""
 msgid "The uploaded file does not appear to be a Fidus Writer Template file."
 msgstr "Den opplastede filen ser ikke ut til å være en Fidus Writer-malfil.\""
 
-msgid ""
-"The uploaded file does not appear to be of the version used on this server: "
-msgstr ""
-"Den opplastede filen ser ikke ut til å være av versjonen som brukes på denne"
-" serveren: "
+msgid "The uploaded file does not appear to be of the version used on this server: "
+msgstr "Den opplastede filen ser ikke ut til å være av versjonen som brukes på denne serveren: "
 
 msgid "Title"
 msgstr "Tittel"
@@ -546,3 +555,4 @@ msgstr "Verdi"
 
 msgid "You need to upload a template file in ODT or DOCX format."
 msgstr "Du må laste opp en malfil i ODT- eller DOCX-format."
+

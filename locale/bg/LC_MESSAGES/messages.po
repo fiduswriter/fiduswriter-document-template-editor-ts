@@ -4,10 +4,9 @@
 #
 msgid ""
 msgstr ""
-"Language: bg\n"
 "Content-Type: text/plain; charset=UTF-8\n"
+"Language: bg\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-
 msgid "(comma+line break), "
 msgstr "(запетая + прекъсване на ред), "
 
@@ -31,6 +30,9 @@ msgstr "Обобщение"
 
 msgid "Add a file"
 msgstr "Добавете файл"
+
+msgid "Add element"
+msgstr ""
 
 msgid "Add new document style"
 msgstr "Добавете нов стил на документ"
@@ -70,6 +72,9 @@ msgstr "Налични езици"
 
 msgid "Available Tags"
 msgstr "Налични етикети"
+
+msgid "Basic information"
+msgstr ""
 
 msgid "Bibliography block"
 msgstr "Библиографски блок"
@@ -191,9 +196,6 @@ msgstr "Изтеглянето е избрано като FIDUSTEMPLATE"
 msgid "Editors"
 msgstr "Редактори"
 
-msgid "Element types"
-msgstr "Типове елементи"
-
 msgid "Else"
 msgstr "Друго"
 
@@ -302,6 +304,9 @@ msgstr "Вмъкнете колона след"
 msgid "Insert column before"
 msgstr "Вмъкнете колона преди"
 
+msgid "Insert part after this one"
+msgstr ""
+
 msgid "Insert row after"
 msgstr "Вмъкване на ред след"
 
@@ -365,8 +370,8 @@ msgstr "Методи / Методология / Процедури"
 msgid "Missing tags"
 msgstr "Липсващи маркери"
 
-msgid "Namelist"
-msgstr "Списък с имена"
+msgid "Name list"
+msgstr ""
 
 msgid "None"
 msgstr "Нито един"
@@ -375,9 +380,7 @@ msgid "Obligatory field"
 msgstr "Задължително поле"
 
 msgid "One or more contributor ID regexes are invalid."
-msgstr ""
-"\"Един или повече регулярни изрази за идентификатор на сътрудник са "
-"невалидни.\""
+msgstr "\"Един или повече регулярни изрази за идентификатор на сътрудник са невалидни.\""
 
 msgid "Optional"
 msgstr "по избор"
@@ -387,6 +390,9 @@ msgstr "По избор, не се показва по подразбиране"
 
 msgid "Optional, shown by default"
 msgstr "По избор, показва се по подразбиране"
+
+msgid "Options"
+msgstr ""
 
 msgid "Ordered list"
 msgstr "Подреден списък"
@@ -406,8 +412,8 @@ msgstr "Резултати / изложение на констатациите"
 msgid "Reviewers"
 msgstr "Рецензенти"
 
-msgid "Richtext"
-msgstr "Богат текст"
+msgid "Rich text"
+msgstr ""
 
 msgid "Save"
 msgstr "Запази"
@@ -426,6 +432,9 @@ msgstr "сепаратор"
 
 msgid "Setting"
 msgstr "обстановка"
+
+msgid "Settings/value"
+msgstr ""
 
 msgid "Slug"
 msgstr "плужек"
@@ -466,6 +475,9 @@ msgstr "Синтаксис: %s"
 msgid "Table"
 msgstr "Таблица"
 
+msgid "Table of contents"
+msgstr ""
+
 msgid "Table of Contents"
 msgstr "Съдържание"
 
@@ -496,10 +508,8 @@ msgstr "Каченият файл не изглежда да е Fidus Writer.\""
 msgid "The uploaded file does not appear to be a Fidus Writer Template file."
 msgstr "Каченият файл изглежда не е файл на шаблон на Fidus Writer.\""
 
-msgid ""
-"The uploaded file does not appear to be of the version used on this server: "
-msgstr ""
-"Изглежда, че каченият файл не е от версията, използвана на този сървър: "
+msgid "The uploaded file does not appear to be of the version used on this server: "
+msgstr "Изглежда, че каченият файл не е от версията, използвана на този сървър: "
 
 msgid "Title"
 msgstr "Заглавие"
@@ -545,3 +555,4 @@ msgstr "стойност"
 
 msgid "You need to upload a template file in ODT or DOCX format."
 msgstr "Трябва да качите файл с шаблон във формат ODT или DOCX."
+

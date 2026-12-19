@@ -69,6 +69,11 @@ export interface DesignerOptions {
      * Defaults to `false`; the Django admin uses the inline form.
      */
     tabs?: boolean
+    /**
+     * Called whenever the user changes the template (design 5, boards
+     * 61/62: the host disables "Save" until then).
+     */
+    onChange?: () => void
 }
 
 export class DocumentTemplateDesigner {
@@ -82,9 +87,12 @@ export class DocumentTemplateDesigner {
     documentTemplateApi: DocumentTemplateApi
     manageStylesAndTemplates: boolean
     tabs: boolean
+    onChange?: () => void
 
     editors: Array<[HTMLElement, EditorView]>
     listeners: {onScroll: () => void; onDocumentClick: (event: Event) => void}
+    /** The card after which the next added part is inserted (board 62). */
+    insertAfterAnchor: HTMLElement | null = null
 
     constructor(
         id: number,
@@ -111,6 +119,7 @@ export class DocumentTemplateDesigner {
         this.documentTemplateApi = documentTemplateApi
         this.manageStylesAndTemplates = options.manageStylesAndTemplates ?? true
         this.tabs = options.tabs ?? false
+        this.onChange = options.onChange
 
         this.editors = []
         this.listeners = {
@@ -216,6 +225,19 @@ export class DocumentTemplateDesigner {
                             <li><span class="fw-pulldown-item delete-part"><i class="fa-solid fa-trash"></i> ${gettext("Delete")}</span></li>
                         </ul></div>`
                 header.appendChild(actions)
+                // Design 5 (board 62): a circular "+" after each card
+                // inserts a new part after this one.
+                if (!block.querySelector(".insert-part-after")) {
+                    const insertBtn = document.createElement("span")
+                    insertBtn.className = "insert-part-after"
+                    insertBtn.setAttribute(
+                        "aria-label",
+                        gettext("Insert part after this one")
+                    )
+                    insertBtn.innerHTML =
+                        '<i class="fa-solid fa-circle-plus"></i>'
+                    block.appendChild(insertBtn)
+                }
             })
     }
 
@@ -697,6 +719,11 @@ export class DocumentTemplateDesigner {
         this.closeMenus()
     }
 
+    /** Notify the host that the template has been changed. */
+    markChanged() {
+        this.onChange?.()
+    }
+
     /** Append a new part card of the given type to the structure list. */
     addPart(type: string) {
         const source = this.dom.querySelector(
@@ -713,6 +740,24 @@ export class DocumentTemplateDesigner {
         container.appendChild(clone)
         this.setupEditors(clone, type)
         this.decoratePartBlocks()
+        this.markChanged()
+        clone.scrollIntoView({block: "nearest", behavior: "smooth"})
+    }
+
+    /** Insert a new part card of the given type after the anchor card. */
+    addPartAfter(type: string, anchor: HTMLElement) {
+        const source = this.dom.querySelector(
+            `.from-container .doc-part-block[data-type="${type}"]`
+        ) as HTMLElement | null
+        if (!source || !anchor.parentElement) {
+            return
+        }
+        const clone = source.cloneNode(true) as HTMLElement
+        clone.classList.remove("hidden")
+        anchor.after(clone)
+        this.setupEditors(clone, type)
+        this.decoratePartBlocks()
+        this.markChanged()
         clone.scrollIntoView({block: "nearest", behavior: "smooth"})
     }
 
@@ -914,16 +959,33 @@ export class DocumentTemplateDesigner {
                         event.item.dataset.type as string
                     )
                     this.decoratePartBlocks()
+                    this.markChanged()
                 },
                 onStart: () => this.closeAddMenu()
             })
         }
+
+        // Any form field or ProseMirror edit inside the designer marks the
+        // template as changed (the events bubble up from all inputs,
+        // selects and contenteditables).
+        this.dom.addEventListener("input", () => this.markChanged())
+        this.dom.addEventListener("change", () => this.markChanged())
 
         this.dom.addEventListener("click", event => {
             const el: {target?: HTMLElement} = {}
             switch (true) {
                 case findTarget(event, ".add-part-button", el):
                     event.preventDefault()
+                    this.insertAfterAnchor = null
+                    this.openMenu(
+                        this.dom.querySelector(".add-part-pulldown") as Element
+                    )
+                    break
+                case findTarget(event, ".insert-part-after", el):
+                    event.preventDefault()
+                    this.insertAfterAnchor = el.target!.closest(
+                        ".doc-part-block"
+                    ) as HTMLElement
                     this.openMenu(
                         this.dom.querySelector(".add-part-pulldown") as Element
                     )
@@ -940,7 +1002,12 @@ export class DocumentTemplateDesigner {
                     event.preventDefault()
                     this.closeAddMenu()
                     const type = el.target!.dataset.type as string
-                    this.addPart(type)
+                    if (this.insertAfterAnchor) {
+                        this.addPartAfter(type, this.insertAfterAnchor)
+                        this.insertAfterAnchor = null
+                    } else {
+                        this.addPart(type)
+                    }
                     break
                 }
                 case findTarget(event, ".doc-part-block .delete-part", el): {
@@ -951,6 +1018,7 @@ export class DocumentTemplateDesigner {
                     ) as HTMLElement
                     if (block && !block.classList.contains("fixed")) {
                         block.remove()
+                        this.markChanged()
                     }
                     break
                 }

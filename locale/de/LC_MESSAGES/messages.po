@@ -4,10 +4,9 @@
 #
 msgid ""
 msgstr ""
-"Language: de\n"
 "Content-Type: text/plain; charset=UTF-8\n"
+"Language: de\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-
 msgid "(comma+line break), "
 msgstr "(Komma+Zeilenumbruch), "
 
@@ -24,15 +23,16 @@ msgid "A file with the same name exists already."
 msgstr "Eine gleichnamige Datei existiert bereits."
 
 msgid "A slug can only contain letters, numbers, hyphens and underscores."
-msgstr ""
-"\"Ein Slug kann nur Buchstaben, Zahlen, Bindestriche und Unterstriche "
-"\"enthalten.\""
+msgstr "\"Ein Slug kann nur Buchstaben, Zahlen, Bindestriche und Unterstriche \"enthalten.\""
 
 msgid "Abstract"
 msgstr "Zusammenfassung"
 
 msgid "Add a file"
 msgstr "Datei hinzufügen"
+
+msgid "Add element"
+msgstr "Element hinzufügen"
 
 msgid "Add new document style"
 msgstr "Neuen Dokumentstil hinzufügen"
@@ -59,8 +59,7 @@ msgid "Allowed marks"
 msgstr "Erlaubte Zeichen"
 
 msgid "Another export file with the same filename exists already."
-msgstr ""
-"Eine andere Exportdatei mit demselben Dateinamen ist bereits vorhanden."
+msgstr "Eine andere Exportdatei mit demselben Dateinamen ist bereits vorhanden."
 
 msgid "Authors"
 msgstr "Autoren"
@@ -73,6 +72,9 @@ msgstr "Verfügbare Sprachen"
 
 msgid "Available Tags"
 msgstr "Verfügbare Tags"
+
+msgid "Basic information"
+msgstr "Basisangaben"
 
 msgid "Bibliography block"
 msgstr "Bibliographieblock"
@@ -194,9 +196,6 @@ msgstr "Ausgewählte als FIDUSTEMPLATE herunterladen"
 msgid "Editors"
 msgstr "Editoren"
 
-msgid "Element types"
-msgstr "Elementtypen"
-
 msgid "Else"
 msgstr "Anders"
 
@@ -305,6 +304,9 @@ msgstr "Spalte danach einfügen"
 msgid "Insert column before"
 msgstr "Spalte davor einfügen"
 
+msgid "Insert part after this one"
+msgstr "Teil nach diesem einfügen"
+
 msgid "Insert row after"
 msgstr "Zeile danach einfügen"
 
@@ -368,8 +370,8 @@ msgstr "Methoden / Methodik / Verfahren"
 msgid "Missing tags"
 msgstr "Fehlende Tags"
 
-msgid "Namelist"
-msgstr "Namensliste"
+msgid "Name list"
+msgstr "Namenslist"
 
 msgid "None"
 msgstr "Keine"
@@ -378,8 +380,7 @@ msgid "Obligatory field"
 msgstr "Pflichtfeld"
 
 msgid "One or more contributor ID regexes are invalid."
-msgstr ""
-"\"Eine oder mehrere reguläre Ausdrücke der Mitwirkenden-ID sind ungültig.\""
+msgstr "\"Eine oder mehrere reguläre Ausdrücke der Mitwirkenden-ID sind ungültig.\""
 
 msgid "Optional"
 msgstr "Wahlweise"
@@ -389,6 +390,9 @@ msgstr "Optional, wird standardmäßig nicht angezeigt"
 
 msgid "Optional, shown by default"
 msgstr "Optional, standardmäßig angezeigt"
+
+msgid "Options"
+msgstr "Optionen"
 
 msgid "Ordered list"
 msgstr "Bestellliste"
@@ -408,7 +412,7 @@ msgstr "Ergebnisse / Feststellungen"
 msgid "Reviewers"
 msgstr "Rezensenten"
 
-msgid "Richtext"
+msgid "Rich text"
 msgstr "Richtext"
 
 msgid "Save"
@@ -428,6 +432,9 @@ msgstr "Separator"
 
 msgid "Setting"
 msgstr "Rahmen"
+
+msgid "Settings/value"
+msgstr "Rahmen / Wert"
 
 msgid "Slug"
 msgstr "Slug"
@@ -468,6 +475,9 @@ msgstr "Syntax: %s"
 msgid "Table"
 msgstr "Table"
 
+msgid "Table of contents"
+msgstr "Inhaltsverzeichnis"
+
 msgid "Table of Contents"
 msgstr "Inhaltsverzeichnis"
 
@@ -496,15 +506,10 @@ msgid "The uploaded file does not appear to be a Fidus Writer file."
 msgstr "Die hochgeladene Datei scheint keine Fidus Writer-Datei zu sein.\""
 
 msgid "The uploaded file does not appear to be a Fidus Writer Template file."
-msgstr ""
-"\"Die hochgeladene Datei scheint keine Fidus Writer-Dokumentvorlage zu "
-"sein.\""
+msgstr "\"Die hochgeladene Datei scheint keine Fidus Writer-Dokumentvorlage zu sein.\""
 
-msgid ""
-"The uploaded file does not appear to be of the version used on this server: "
-msgstr ""
-"Die hochgeladene Datei scheint nicht der auf diesem Server verwendeten "
-"Version zu entsprechen: "
+msgid "The uploaded file does not appear to be of the version used on this server: "
+msgstr "Die hochgeladene Datei scheint nicht der auf diesem Server verwendeten Version zu entsprechen: "
 
 msgid "Title"
 msgstr "Titel"
@@ -550,3 +555,4 @@ msgstr "Wert"
 
 msgid "You need to upload a template file in ODT or DOCX format."
 msgstr "Sie müssen eine Vorlagendatei im ODT- oder DOCX-Format hochladen."
+

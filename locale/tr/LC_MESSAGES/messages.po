@@ -4,10 +4,9 @@
 #
 msgid ""
 msgstr ""
-"Language: tr\n"
 "Content-Type: text/plain; charset=UTF-8\n"
+"Language: tr\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-
 msgid "(comma+line break), "
 msgstr "(virgül+satır sonu), "
 
@@ -31,6 +30,9 @@ msgstr "Soyut"
 
 msgid "Add a file"
 msgstr "Dosya ekle"
+
+msgid "Add element"
+msgstr ""
 
 msgid "Add new document style"
 msgstr "Yeni belge stili ekle"
@@ -70,6 +72,9 @@ msgstr "Mevcut diller"
 
 msgid "Available Tags"
 msgstr "Mevcut Etiketler"
+
+msgid "Basic information"
+msgstr ""
 
 msgid "Bibliography block"
 msgstr "Kaynakça bloğu"
@@ -191,9 +196,6 @@ msgstr "FIDUSTEMPLATE olarak seçilen indirme"
 msgid "Editors"
 msgstr "Editörler"
 
-msgid "Element types"
-msgstr "Eleman türleri"
-
 msgid "Else"
 msgstr "Başka"
 
@@ -302,6 +304,9 @@ msgstr "Sonrasına sütun ekle"
 msgid "Insert column before"
 msgstr "Öncesine sütun ekle"
 
+msgid "Insert part after this one"
+msgstr ""
+
 msgid "Insert row after"
 msgstr "Sonrasına satır ekle"
 
@@ -365,8 +370,8 @@ msgstr "Yöntemler/Metodoloji/Prosedürler"
 msgid "Missing tags"
 msgstr "Eksik etiketler"
 
-msgid "Namelist"
-msgstr "İsim listesi"
+msgid "Name list"
+msgstr ""
 
 msgid "None"
 msgstr "Hiçbiri"
@@ -386,6 +391,9 @@ msgstr "İsteğe bağlı, varsayılan olarak gösterilmiyor"
 msgid "Optional, shown by default"
 msgstr "İsteğe bağlı, varsayılan olarak gösterilir"
 
+msgid "Options"
+msgstr ""
+
 msgid "Ordered list"
 msgstr "Sıralı liste"
 
@@ -404,8 +412,8 @@ msgstr "Sonuçlar/Bulgular Açıklaması"
 msgid "Reviewers"
 msgstr "İnceleyenler"
 
-msgid "Richtext"
-msgstr "Zengin metin"
+msgid "Rich text"
+msgstr ""
 
 msgid "Save"
 msgstr "Kaydet"
@@ -424,6 +432,9 @@ msgstr "Ayırıcı"
 
 msgid "Setting"
 msgstr "Ayar"
+
+msgid "Settings/value"
+msgstr ""
 
 msgid "Slug"
 msgstr "Sümüklüböcek"
@@ -464,6 +475,9 @@ msgstr "Sözdizimi: %s"
 msgid "Table"
 msgstr "Masa"
 
+msgid "Table of contents"
+msgstr ""
+
 msgid "Table of Contents"
 msgstr "İçindekiler"
 
@@ -494,8 +508,7 @@ msgstr "Yüklenen dosya bir Fidus Writer dosyası gibi görünmüyor.\""
 msgid "The uploaded file does not appear to be a Fidus Writer Template file."
 msgstr "Yüklenen dosya Fidus Writer Şablon dosyası gibi görünmüyor.\""
 
-msgid ""
-"The uploaded file does not appear to be of the version used on this server: "
+msgid "The uploaded file does not appear to be of the version used on this server: "
 msgstr "Yüklenen dosya bu sunucuda kullanılan sürüme ait görünmüyor: "
 
 msgid "Title"
@@ -542,3 +555,4 @@ msgstr "Değer"
 
 msgid "You need to upload a template file in ODT or DOCX format."
 msgstr "ODT veya DOCX formatında bir şablon dosyası yüklemeniz gerekir."
+

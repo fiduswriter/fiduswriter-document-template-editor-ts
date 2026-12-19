@@ -4,10 +4,9 @@
 #
 msgid ""
 msgstr ""
-"Language: ar\n"
 "Content-Type: text/plain; charset=UTF-8\n"
+"Language: ar\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-
 msgid "(comma+line break), "
 msgstr "(فاصلة+فاصل أسطر)، "
 
@@ -31,6 +30,9 @@ msgstr "خلاصة"
 
 msgid "Add a file"
 msgstr "إضافة ملف"
+
+msgid "Add element"
+msgstr ""
 
 msgid "Add new document style"
 msgstr "إضافة نمط مستند جديد"
@@ -70,6 +72,9 @@ msgstr "اللغات المتاحة"
 
 msgid "Available Tags"
 msgstr "العلامات المتاحة"
+
+msgid "Basic information"
+msgstr ""
 
 msgid "Bibliography block"
 msgstr "كتلة الببليوغرافيا"
@@ -191,9 +196,6 @@ msgstr "تم تحديد التنزيل كـ FIDUSTEMPLATE"
 msgid "Editors"
 msgstr "المحررين"
 
-msgid "Element types"
-msgstr "أنواع العناصر"
-
 msgid "Else"
 msgstr "آخر"
 
@@ -302,6 +304,9 @@ msgstr "أدخل العمود بعد"
 msgid "Insert column before"
 msgstr "أدخل عمودًا من قبل"
 
+msgid "Insert part after this one"
+msgstr ""
+
 msgid "Insert row after"
 msgstr "أدخل صفًا بعد ذلك"
 
@@ -365,8 +370,8 @@ msgstr "الأساليب/المنهجية/الإجراءات"
 msgid "Missing tags"
 msgstr "العلامات المفقودة"
 
-msgid "Namelist"
-msgstr "قائمة الأسماء"
+msgid "Name list"
+msgstr ""
 
 msgid "None"
 msgstr "لا أحد"
@@ -386,6 +391,9 @@ msgstr "اختياري، لا يظهر بشكل افتراضي"
 msgid "Optional, shown by default"
 msgstr "اختياري، يظهر بشكل افتراضي"
 
+msgid "Options"
+msgstr ""
+
 msgid "Ordered list"
 msgstr "قائمة مرتبة"
 
@@ -404,8 +412,8 @@ msgstr "النتائج/بيان النتائج"
 msgid "Reviewers"
 msgstr "المراجعين"
 
-msgid "Richtext"
-msgstr "نص منسق"
+msgid "Rich text"
+msgstr ""
 
 msgid "Save"
 msgstr "حفظ"
@@ -424,6 +432,9 @@ msgstr "فاصل"
 
 msgid "Setting"
 msgstr "جلسة"
+
+msgid "Settings/value"
+msgstr ""
 
 msgid "Slug"
 msgstr "سبيكة"
@@ -464,6 +475,9 @@ msgstr "بناء الجملة: %s"
 msgid "Table"
 msgstr "طاولة"
 
+msgid "Table of contents"
+msgstr ""
+
 msgid "Table of Contents"
 msgstr "جدول المحتويات"
 
@@ -494,10 +508,8 @@ msgstr "لا يبدو أن الملف الذي تم تحميله هو ملف Fid
 msgid "The uploaded file does not appear to be a Fidus Writer Template file."
 msgstr "لا يبدو أن الملف الذي تم تحميله هو ملف قالب Fidus Writer.\""
 
-msgid ""
-"The uploaded file does not appear to be of the version used on this server: "
-msgstr ""
-"لا يبدو أن الملف الذي تم تحميله هو من الإصدار المستخدم على هذا الخادم: "
+msgid "The uploaded file does not appear to be of the version used on this server: "
+msgstr "لا يبدو أن الملف الذي تم تحميله هو من الإصدار المستخدم على هذا الخادم: "
 
 msgid "Title"
 msgstr "عنوان"
@@ -543,3 +555,4 @@ msgstr "قيمة"
 
 msgid "You need to upload a template file in ODT or DOCX format."
 msgstr "تحتاج إلى تحميل ملف قالب بتنسيق ODT أو DOCX."
+

@@ -4,10 +4,9 @@
 #
 msgid ""
 msgstr ""
-"Language: fr\n"
 "Content-Type: text/plain; charset=UTF-8\n"
+"Language: fr\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-
 msgid "(comma+line break), "
 msgstr "(virgule+saut de ligne), "
 
@@ -24,15 +23,16 @@ msgid "A file with the same name exists already."
 msgstr "Un fichier du même nom existe déjà."
 
 msgid "A slug can only contain letters, numbers, hyphens and underscores."
-msgstr ""
-"\"Un slug ne peut contenir que des lettres, des chiffres, des tirets et des "
-"\"traits de soulignement.\""
+msgstr "\"Un slug ne peut contenir que des lettres, des chiffres, des tirets et des \"traits de soulignement.\""
 
 msgid "Abstract"
 msgstr "Résumé"
 
 msgid "Add a file"
 msgstr "Ajouter un fichier"
+
+msgid "Add element"
+msgstr ""
 
 msgid "Add new document style"
 msgstr "Ajouter un nouveau style de document"
@@ -72,6 +72,9 @@ msgstr "Langues disponibles"
 
 msgid "Available Tags"
 msgstr "Balises disponibles"
+
+msgid "Basic information"
+msgstr ""
 
 msgid "Bibliography block"
 msgstr "Bloc bibliographie"
@@ -193,9 +196,6 @@ msgstr "Télécharger sélectionné comme FIDUSTEMPLATE"
 msgid "Editors"
 msgstr "Éditeurs"
 
-msgid "Element types"
-msgstr "Types d'éléments"
-
 msgid "Else"
 msgstr "Autre"
 
@@ -304,6 +304,9 @@ msgstr "Insérer une colonne après"
 msgid "Insert column before"
 msgstr "Insérer une colonne avant"
 
+msgid "Insert part after this one"
+msgstr ""
+
 msgid "Insert row after"
 msgstr "Insérer une ligne après"
 
@@ -367,8 +370,8 @@ msgstr "Méthodes / Méthodologie / Procédures"
 msgid "Missing tags"
 msgstr "Balises manquantes"
 
-msgid "Namelist"
-msgstr "Liste de nom"
+msgid "Name list"
+msgstr ""
 
 msgid "None"
 msgstr "Aucun"
@@ -377,9 +380,7 @@ msgid "Obligatory field"
 msgstr "Champ obligatoire"
 
 msgid "One or more contributor ID regexes are invalid."
-msgstr ""
-"\"Une ou plusieurs expressions régulières d'ID de contributeur ne sont pas "
-"\"valides.\""
+msgstr "\"Une ou plusieurs expressions régulières d'ID de contributeur ne sont pas \"valides.\""
 
 msgid "Optional"
 msgstr "Optionnel"
@@ -389,6 +390,9 @@ msgstr "Facultatif, non affiché par défaut"
 
 msgid "Optional, shown by default"
 msgstr "Facultatif, affiché par défaut"
+
+msgid "Options"
+msgstr ""
 
 msgid "Ordered list"
 msgstr "Liste ordonnée"
@@ -408,8 +412,8 @@ msgstr "Résultats / Énoncé des constatations"
 msgid "Reviewers"
 msgstr "Réviseurs"
 
-msgid "Richtext"
-msgstr "Texte riche"
+msgid "Rich text"
+msgstr ""
 
 msgid "Save"
 msgstr "Enregistrer"
@@ -428,6 +432,9 @@ msgstr "Séparateur"
 
 msgid "Setting"
 msgstr "Réglage"
+
+msgid "Settings/value"
+msgstr ""
 
 msgid "Slug"
 msgstr "Slug"
@@ -468,6 +475,9 @@ msgstr "Syntaxe : %s"
 msgid "Table"
 msgstr "Table"
 
+msgid "Table of contents"
+msgstr ""
+
 msgid "Table of Contents"
 msgstr "Table des matières"
 
@@ -496,15 +506,10 @@ msgid "The uploaded file does not appear to be a Fidus Writer file."
 msgstr "Le fichier téléchargé ne semble pas être un fichier Fidus Writer.\""
 
 msgid "The uploaded file does not appear to be a Fidus Writer Template file."
-msgstr ""
-"\"Le fichier téléchargé ne semble pas être un fichier Fidus Writer "
-"Template.\""
+msgstr "\"Le fichier téléchargé ne semble pas être un fichier Fidus Writer Template.\""
 
-msgid ""
-"The uploaded file does not appear to be of the version used on this server: "
-msgstr ""
-"Le fichier téléchargé ne semble pas être de la version utilisée sur ce "
-"serveur : "
+msgid "The uploaded file does not appear to be of the version used on this server: "
+msgstr "Le fichier téléchargé ne semble pas être de la version utilisée sur ce serveur : "
 
 msgid "Title"
 msgstr "Titre"
@@ -550,3 +555,4 @@ msgstr "Valeur"
 
 msgid "You need to upload a template file in ODT or DOCX format."
 msgstr "Vous devez télécharger un fichier modèle au format ODT ou DOCX."
+

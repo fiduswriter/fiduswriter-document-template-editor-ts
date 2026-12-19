@@ -4,10 +4,9 @@
 #
 msgid ""
 msgstr ""
-"Language: da\n"
 "Content-Type: text/plain; charset=UTF-8\n"
+"Language: da\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-
 msgid "(comma+line break), "
 msgstr "(komma+linjeskift), "
 
@@ -24,15 +23,16 @@ msgid "A file with the same name exists already."
 msgstr "Der findes allerede en fil med samme navn."
 
 msgid "A slug can only contain letters, numbers, hyphens and underscores."
-msgstr ""
-"\"En slug kan kun indeholde bogstaver, tal, bindestreger og "
-"understregninger.\""
+msgstr "\"En slug kan kun indeholde bogstaver, tal, bindestreger og understregninger.\""
 
 msgid "Abstract"
 msgstr "Abstrakt"
 
 msgid "Add a file"
 msgstr "Tilføj en fil"
+
+msgid "Add element"
+msgstr ""
 
 msgid "Add new document style"
 msgstr "Tilføj ny dokumentstil"
@@ -72,6 +72,9 @@ msgstr "Tilgængelige sprog"
 
 msgid "Available Tags"
 msgstr "Tilgængelige tags"
+
+msgid "Basic information"
+msgstr ""
 
 msgid "Bibliography block"
 msgstr "Bibliografiblok"
@@ -193,9 +196,6 @@ msgstr "Download valgt som FIDUSTEMPLATE"
 msgid "Editors"
 msgstr "Redaktører"
 
-msgid "Element types"
-msgstr "Elementtyper"
-
 msgid "Else"
 msgstr "Andet"
 
@@ -304,6 +304,9 @@ msgstr "Indsæt kolonne efter"
 msgid "Insert column before"
 msgstr "Indsæt kolonne før"
 
+msgid "Insert part after this one"
+msgstr ""
+
 msgid "Insert row after"
 msgstr "Indsæt række efter"
 
@@ -367,8 +370,8 @@ msgstr "Metoder/Metodik/Procedurer"
 msgid "Missing tags"
 msgstr "Manglende tags"
 
-msgid "Namelist"
-msgstr "Navneliste"
+msgid "Name list"
+msgstr ""
 
 msgid "None"
 msgstr "Ingen"
@@ -388,6 +391,9 @@ msgstr "Valgfrit, ikke vist som standard"
 msgid "Optional, shown by default"
 msgstr "Valgfrit, vist som standard"
 
+msgid "Options"
+msgstr ""
+
 msgid "Ordered list"
 msgstr "Bestilt liste"
 
@@ -406,8 +412,8 @@ msgstr "Resultater/Erklæring af fund"
 msgid "Reviewers"
 msgstr "Anmeldere"
 
-msgid "Richtext"
-msgstr "Richtext"
+msgid "Rich text"
+msgstr ""
 
 msgid "Save"
 msgstr "Gem"
@@ -426,6 +432,9 @@ msgstr "Separator"
 
 msgid "Setting"
 msgstr "Indstilling"
+
+msgid "Settings/value"
+msgstr ""
 
 msgid "Slug"
 msgstr "Snegl"
@@ -466,6 +475,9 @@ msgstr "Syntaks: %s"
 msgid "Table"
 msgstr "Tabel"
 
+msgid "Table of contents"
+msgstr ""
+
 msgid "Table of Contents"
 msgstr "Indholdsfortegnelse"
 
@@ -494,14 +506,10 @@ msgid "The uploaded file does not appear to be a Fidus Writer file."
 msgstr "Den uploadede fil ser ikke ud til at være en Fidus Writer-fil.\""
 
 msgid "The uploaded file does not appear to be a Fidus Writer Template file."
-msgstr ""
-"\"Den uploadede fil ser ikke ud til at være en Fidus Writer-skabelonfil.\""
+msgstr "\"Den uploadede fil ser ikke ud til at være en Fidus Writer-skabelonfil.\""
 
-msgid ""
-"The uploaded file does not appear to be of the version used on this server: "
-msgstr ""
-"Den uploadede fil ser ikke ud til at være af den version, der bruges på "
-"denne server: "
+msgid "The uploaded file does not appear to be of the version used on this server: "
+msgstr "Den uploadede fil ser ikke ud til at være af den version, der bruges på denne server: "
 
 msgid "Title"
 msgstr "Titel"
@@ -547,3 +555,4 @@ msgstr "Værdi"
 
 msgid "You need to upload a template file in ODT or DOCX format."
 msgstr "Du skal uploade en skabelonfil i ODT- eller DOCX-format."
+

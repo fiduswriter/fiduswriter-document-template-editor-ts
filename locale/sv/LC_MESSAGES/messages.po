@@ -4,10 +4,9 @@
 #
 msgid ""
 msgstr ""
-"Language: sv\n"
 "Content-Type: text/plain; charset=UTF-8\n"
+"Language: sv\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-
 msgid "(comma+line break), "
 msgstr "(komma+radbrytning), "
 
@@ -24,15 +23,16 @@ msgid "A file with the same name exists already."
 msgstr "En fil med samma namn finns redan."
 
 msgid "A slug can only contain letters, numbers, hyphens and underscores."
-msgstr ""
-"\"En snigel kan bara innehålla bokstäver, siffror, bindestreck och "
-"\"understreck.\""
+msgstr "\"En snigel kan bara innehålla bokstäver, siffror, bindestreck och \"understreck.\""
 
 msgid "Abstract"
 msgstr "Abstrakt"
 
 msgid "Add a file"
 msgstr "Lägg till en fil"
+
+msgid "Add element"
+msgstr ""
 
 msgid "Add new document style"
 msgstr "Lägg till ny dokumentstil"
@@ -72,6 +72,9 @@ msgstr "Tillgängliga språk"
 
 msgid "Available Tags"
 msgstr "Tillgängliga taggar"
+
+msgid "Basic information"
+msgstr ""
 
 msgid "Bibliography block"
 msgstr "Bibliografiblock"
@@ -193,9 +196,6 @@ msgstr "Nedladdning vald som FIDUSTEMPLATE"
 msgid "Editors"
 msgstr "Redaktörer"
 
-msgid "Element types"
-msgstr "Elementtyper"
-
 msgid "Else"
 msgstr "Annan"
 
@@ -304,6 +304,9 @@ msgstr "Infoga kolumn efter"
 msgid "Insert column before"
 msgstr "Infoga kolumn före"
 
+msgid "Insert part after this one"
+msgstr ""
+
 msgid "Insert row after"
 msgstr "Sätt in raden efter"
 
@@ -367,8 +370,8 @@ msgstr "Metoder/Metodik/Procedurer"
 msgid "Missing tags"
 msgstr "Taggar saknas"
 
-msgid "Namelist"
-msgstr "Namnlista"
+msgid "Name list"
+msgstr ""
 
 msgid "None"
 msgstr "Ingen"
@@ -388,6 +391,9 @@ msgstr "Valfritt, visas inte som standard"
 msgid "Optional, shown by default"
 msgstr "Valfritt, visas som standard"
 
+msgid "Options"
+msgstr ""
+
 msgid "Ordered list"
 msgstr "Beställd lista"
 
@@ -406,8 +412,8 @@ msgstr "Resultat/utlåtande av resultat"
 msgid "Reviewers"
 msgstr "Recensenter"
 
-msgid "Richtext"
-msgstr "Richtext"
+msgid "Rich text"
+msgstr ""
 
 msgid "Save"
 msgstr "Spara"
@@ -426,6 +432,9 @@ msgstr "Separator"
 
 msgid "Setting"
 msgstr "Miljö"
+
+msgid "Settings/value"
+msgstr ""
 
 msgid "Slug"
 msgstr "Snigel"
@@ -466,6 +475,9 @@ msgstr "Syntax: %s"
 msgid "Table"
 msgstr "Tabell"
 
+msgid "Table of contents"
+msgstr ""
+
 msgid "Table of Contents"
 msgstr "Innehållsförteckning"
 
@@ -496,11 +508,8 @@ msgstr "Den uppladdade filen verkar inte vara en Fidus Writer-fil.\""
 msgid "The uploaded file does not appear to be a Fidus Writer Template file."
 msgstr "Den uppladdade filen verkar inte vara en Fidus Writer-mallfil.\""
 
-msgid ""
-"The uploaded file does not appear to be of the version used on this server: "
-msgstr ""
-"Den uppladdade filen verkar inte vara av den version som används på denna "
-"server: "
+msgid "The uploaded file does not appear to be of the version used on this server: "
+msgstr "Den uppladdade filen verkar inte vara av den version som används på denna server: "
 
 msgid "Title"
 msgstr "Titel"
@@ -546,3 +555,4 @@ msgstr "Värde"
 
 msgid "You need to upload a template file in ODT or DOCX format."
 msgstr "Du måste ladda upp en mallfil i ODT- eller DOCX-format."
+

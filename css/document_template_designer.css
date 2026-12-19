@@ -177,6 +177,20 @@
     top: 0;
 }
 
+/* Design 5 (board 62): the circular "+" that inserts a part after a card. */
+.insert-part-after {
+    display: flex;
+    justify-content: center;
+    padding-top: 6px;
+    cursor: pointer;
+    color: var(--cs-6-background, #50c95f);
+    font-size: 18px;
+}
+
+.insert-part-after:hover {
+    color: var(--cs-6-border, #3da84e);
+}
+
 .part-menu-button {
     border: 0 none;
     background-color: var(--cs-3-background, #d8d8d8);

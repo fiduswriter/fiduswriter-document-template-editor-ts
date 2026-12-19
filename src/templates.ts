@@ -264,7 +264,7 @@ const contributorsTemplate = ({
 }: Partial<PartAttrs>) =>
     `<div class="doc-part-block" data-type="contributors_part">
     <div class="doc-part-header">
-        ${gettext("Namelist")}
+        ${gettext("Name list")}
         <ul class="object-tools right">
             <li>
                 <span class="link configure">${gettext("Configure")}</span>
@@ -341,7 +341,7 @@ const richtextTemplate = ({
 }: Partial<RichtextPartAttrs>) =>
     `<div class="doc-part-block" data-type="richtext_part">
     <div class="doc-part-header">
-        ${gettext("Richtext")}
+        ${gettext("Rich text")}
         <ul class="object-tools right">
             <li>
                 <span class="link configure">${gettext("Configure")}</span>
@@ -931,11 +931,11 @@ export const structureSection = ({value}: {value: DocumentTemplateValue}) =>
                 </button>
                 <div class="fw-pulldown add-part-pulldown"><ul>
                     <li><span class="fw-pulldown-item add-part-item" data-type="heading_part">${gettext("Heading")}</span></li>
-                    <li><span class="fw-pulldown-item add-part-item" data-type="contributors_part">${gettext("Namenslist")}</span></li>
-                    <li><span class="fw-pulldown-item add-part-item" data-type="richtext_part">${gettext("Richtext")}</span></li>
-                    <li><span class="fw-pulldown-item add-part-item" data-type="tags_part">${gettext("Stichworte")}</span></li>
+                    <li><span class="fw-pulldown-item add-part-item" data-type="contributors_part">${gettext("Name list")}</span></li>
+                    <li><span class="fw-pulldown-item add-part-item" data-type="richtext_part">${gettext("Rich text")}</span></li>
+                    <li><span class="fw-pulldown-item add-part-item" data-type="tags_part">${gettext("Keywords")}</span></li>
                     <li><span class="fw-pulldown-item add-part-item" data-type="table_part">${gettext("Table")}</span></li>
-                    <li><span class="fw-pulldown-item add-part-item" data-type="table_of_contents">${gettext("Inhaltsverzeichnis")}</span></li>
+                    <li><span class="fw-pulldown-item add-part-item" data-type="table_of_contents">${gettext("Table of contents")}</span></li>
                     <li><span class="fw-pulldown-item add-part-item" data-type="separator_part">${gettext("Separator")}</span></li>
                 </ul></div>
             </div>

@@ -4,10 +4,9 @@
 #
 msgid ""
 msgstr ""
-"Language: cs\n"
 "Content-Type: text/plain; charset=UTF-8\n"
+"Language: cs\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-
 msgid "(comma+line break), "
 msgstr "(čárka+zalomení řádku), "
 
@@ -31,6 +30,9 @@ msgstr "Abstraktní"
 
 msgid "Add a file"
 msgstr "Přidat soubor"
+
+msgid "Add element"
+msgstr ""
 
 msgid "Add new document style"
 msgstr "Přidat nový styl dokumentu"
@@ -70,6 +72,9 @@ msgstr "Dostupné jazyky"
 
 msgid "Available Tags"
 msgstr "Dostupné značky"
+
+msgid "Basic information"
+msgstr ""
 
 msgid "Bibliography block"
 msgstr "Blok bibliografie"
@@ -191,9 +196,6 @@ msgstr "Stahování vybráno jako FIDUSTEMPLATE"
 msgid "Editors"
 msgstr "redaktoři"
 
-msgid "Element types"
-msgstr "Typy prvků"
-
 msgid "Else"
 msgstr "Jiný"
 
@@ -302,6 +304,9 @@ msgstr "Vložte sloupec za"
 msgid "Insert column before"
 msgstr "Před vložením sloupce"
 
+msgid "Insert part after this one"
+msgstr ""
+
 msgid "Insert row after"
 msgstr "Vložit řádek za"
 
@@ -365,8 +370,8 @@ msgstr "Metody/Metodika/Postupy"
 msgid "Missing tags"
 msgstr "Chybí značky"
 
-msgid "Namelist"
-msgstr "Jmenovník"
+msgid "Name list"
+msgstr ""
 
 msgid "None"
 msgstr "Žádný"
@@ -386,6 +391,9 @@ msgstr "Volitelné, ve výchozím nastavení se nezobrazuje"
 msgid "Optional, shown by default"
 msgstr "Volitelné, zobrazeno ve výchozím nastavení"
 
+msgid "Options"
+msgstr ""
+
 msgid "Ordered list"
 msgstr "Objednaný seznam"
 
@@ -404,8 +412,8 @@ msgstr "Výsledky/Zjištění"
 msgid "Reviewers"
 msgstr "Recenzenti"
 
-msgid "Richtext"
-msgstr "Richtext"
+msgid "Rich text"
+msgstr ""
 
 msgid "Save"
 msgstr "Uložit"
@@ -424,6 +432,9 @@ msgstr "Oddělovač"
 
 msgid "Setting"
 msgstr "Nastavení"
+
+msgid "Settings/value"
+msgstr ""
 
 msgid "Slug"
 msgstr "Slimák"
@@ -464,6 +475,9 @@ msgstr "Syntaxe: %s"
 msgid "Table"
 msgstr "Tabulka"
 
+msgid "Table of contents"
+msgstr ""
+
 msgid "Table of Contents"
 msgstr "Obsah"
 
@@ -494,8 +508,7 @@ msgstr "Nahraný soubor se nezdá být souborem Fidus Writer.\""
 msgid "The uploaded file does not appear to be a Fidus Writer Template file."
 msgstr "Nahraný soubor se nezdá být souborem šablony Fidus Writer.\""
 
-msgid ""
-"The uploaded file does not appear to be of the version used on this server: "
+msgid "The uploaded file does not appear to be of the version used on this server: "
 msgstr "Zdá se, že nahraný soubor není ve verzi používané na tomto serveru: "
 
 msgid "Title"
@@ -542,3 +555,4 @@ msgstr "Hodnota"
 
 msgid "You need to upload a template file in ODT or DOCX format."
 msgstr "Musíte nahrát soubor šablony ve formátu ODT nebo DOCX."
+

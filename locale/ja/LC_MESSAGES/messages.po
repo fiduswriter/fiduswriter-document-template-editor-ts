@@ -4,10 +4,9 @@
 #
 msgid ""
 msgstr ""
-"Language: ja\n"
 "Content-Type: text/plain; charset=UTF-8\n"
+"Language: ja\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-
 msgid "(comma+line break), "
 msgstr "(カンマ+改行)、 "
 
@@ -31,6 +30,9 @@ msgstr "概要"
 
 msgid "Add a file"
 msgstr "ファイルを追加"
+
+msgid "Add element"
+msgstr ""
 
 msgid "Add new document style"
 msgstr "新しいドキュメントスタイルを追加"
@@ -70,6 +72,9 @@ msgstr "利用可能な言語"
 
 msgid "Available Tags"
 msgstr "利用可能なタグ"
+
+msgid "Basic information"
+msgstr ""
 
 msgid "Bibliography block"
 msgstr "参考文献ブロック"
@@ -191,9 +196,6 @@ msgstr "FIDUSTEMPLATEとして選択されたダウンロード"
 msgid "Editors"
 msgstr "編集者"
 
-msgid "Element types"
-msgstr "要素の種類"
-
 msgid "Else"
 msgstr "それ以外"
 
@@ -302,6 +304,9 @@ msgstr "後に列を挿入"
 msgid "Insert column before"
 msgstr "前に列を挿入"
 
+msgid "Insert part after this one"
+msgstr ""
+
 msgid "Insert row after"
 msgstr "後に行を挿入"
 
@@ -365,8 +370,8 @@ msgstr "方法/方法論/手順"
 msgid "Missing tags"
 msgstr "タグがありません"
 
-msgid "Namelist"
-msgstr "名前リスト"
+msgid "Name list"
+msgstr ""
 
 msgid "None"
 msgstr "なし"
@@ -386,6 +391,9 @@ msgstr "オプション、デフォルトでは表示されません"
 msgid "Optional, shown by default"
 msgstr "オプション、デフォルトで表示される"
 
+msgid "Options"
+msgstr ""
+
 msgid "Ordered list"
 msgstr "順序付きリスト"
 
@@ -404,8 +412,8 @@ msgstr "結果/所見の説​​明"
 msgid "Reviewers"
 msgstr "査読者"
 
-msgid "Richtext"
-msgstr "リッチテキスト"
+msgid "Rich text"
+msgstr ""
 
 msgid "Save"
 msgstr "保存"
@@ -424,6 +432,9 @@ msgstr "セパレータ"
 
 msgid "Setting"
 msgstr "設定"
+
+msgid "Settings/value"
+msgstr ""
 
 msgid "Slug"
 msgstr "ナメクジ"
@@ -464,6 +475,9 @@ msgstr "構文: %s"
 msgid "Table"
 msgstr "テーブル"
 
+msgid "Table of contents"
+msgstr ""
+
 msgid "Table of Contents"
 msgstr "目次"
 
@@ -494,8 +508,7 @@ msgstr "アップロードされたファイルは Fidus Writer ファイルで�
 msgid "The uploaded file does not appear to be a Fidus Writer Template file."
 msgstr "アップロードされたファイルは Fidus Writer テンプレート ファイルではないようです。\""
 
-msgid ""
-"The uploaded file does not appear to be of the version used on this server: "
+msgid "The uploaded file does not appear to be of the version used on this server: "
 msgstr "アップロードされたファイルは、このサーバーで使用されているバージョンではないようです: "
 
 msgid "Title"
@@ -542,3 +555,4 @@ msgstr "価値"
 
 msgid "You need to upload a template file in ODT or DOCX format."
 msgstr "ODT または DOCX 形式のテンプレート ファイルをアップロードする必要があります。"
+

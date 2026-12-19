@@ -4,10 +4,9 @@
 #
 msgid ""
 msgstr ""
-"Language: pl\n"
 "Content-Type: text/plain; charset=UTF-8\n"
+"Language: pl\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-
 msgid "(comma+line break), "
 msgstr "(przecinek+podział linii), "
 
@@ -31,6 +30,9 @@ msgstr "Streszczenie"
 
 msgid "Add a file"
 msgstr "Dodaj plik"
+
+msgid "Add element"
+msgstr ""
 
 msgid "Add new document style"
 msgstr "Dodaj nowy styl dokumentu"
@@ -70,6 +72,9 @@ msgstr "Dostępne języki"
 
 msgid "Available Tags"
 msgstr "Dostępne Tagi"
+
+msgid "Basic information"
+msgstr ""
 
 msgid "Bibliography block"
 msgstr "Blok bibliograficzny"
@@ -191,9 +196,6 @@ msgstr "Pobierz wybrane jako FIDUSTEMPLATE"
 msgid "Editors"
 msgstr "Redaktorzy"
 
-msgid "Element types"
-msgstr "Typy elementów"
-
 msgid "Else"
 msgstr "W przeciwnym razie"
 
@@ -302,6 +304,9 @@ msgstr "Wstaw kolumnę po"
 msgid "Insert column before"
 msgstr "Wstaw kolumnę wcześniej"
 
+msgid "Insert part after this one"
+msgstr ""
+
 msgid "Insert row after"
 msgstr "Wstaw wiersz po"
 
@@ -365,8 +370,8 @@ msgstr "Metody/Metodologia/Procedury"
 msgid "Missing tags"
 msgstr "Brakujące tagi"
 
-msgid "Namelist"
-msgstr "Lista nazw"
+msgid "Name list"
+msgstr ""
 
 msgid "None"
 msgstr "Nic"
@@ -375,9 +380,7 @@ msgid "Obligatory field"
 msgstr "Pole obowiązkowe"
 
 msgid "One or more contributor ID regexes are invalid."
-msgstr ""
-"\"Co najmniej jedno wyrażenie regularne identyfikatora współautora jest "
-"\"nieprawidłowe.\""
+msgstr "\"Co najmniej jedno wyrażenie regularne identyfikatora współautora jest \"nieprawidłowe.\""
 
 msgid "Optional"
 msgstr "Fakultatywny"
@@ -387,6 +390,9 @@ msgstr "Opcjonalne, niewidoczne domyślnie"
 
 msgid "Optional, shown by default"
 msgstr "Opcjonalne, wyświetlane domyślnie"
+
+msgid "Options"
+msgstr ""
 
 msgid "Ordered list"
 msgstr "Lista uporządkowana"
@@ -406,8 +412,8 @@ msgstr "Wyniki/zestawienie ustaleń"
 msgid "Reviewers"
 msgstr "Recenzenci"
 
-msgid "Richtext"
-msgstr "Tekst sformatowany"
+msgid "Rich text"
+msgstr ""
 
 msgid "Save"
 msgstr "Zapisz"
@@ -426,6 +432,9 @@ msgstr "Separator"
 
 msgid "Setting"
 msgstr "Ustawienie"
+
+msgid "Settings/value"
+msgstr ""
 
 msgid "Slug"
 msgstr "Identyfikator"
@@ -466,6 +475,9 @@ msgstr "Składnia: %s"
 msgid "Table"
 msgstr "Tabela"
 
+msgid "Table of contents"
+msgstr ""
+
 msgid "Table of Contents"
 msgstr "Spis treści"
 
@@ -496,11 +508,8 @@ msgstr "Przesłany plik nie wygląda na plik Fidus Writer.\""
 msgid "The uploaded file does not appear to be a Fidus Writer Template file."
 msgstr "Przesłany plik nie wygląda na plik szablonu programu Fidus Writer.\""
 
-msgid ""
-"The uploaded file does not appear to be of the version used on this server: "
-msgstr ""
-"Wygląda na to, że przesłany plik nie jest w wersji używanej na tym serwerze:"
-" "
+msgid "The uploaded file does not appear to be of the version used on this server: "
+msgstr "Wygląda na to, że przesłany plik nie jest w wersji używanej na tym serwerze: "
 
 msgid "Title"
 msgstr "Tytuł"
@@ -546,3 +555,4 @@ msgstr "Wartość"
 
 msgid "You need to upload a template file in ODT or DOCX format."
 msgstr "Musisz przesłać plik szablonu w formacie ODT lub DOCX."
+

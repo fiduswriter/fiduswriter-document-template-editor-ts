@@ -4,10 +4,9 @@
 #
 msgid ""
 msgstr ""
-"Language: pt_PT\n"
 "Content-Type: text/plain; charset=UTF-8\n"
+"Language: pt_PT\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-
 msgid "(comma+line break), "
 msgstr "(vírgula + quebra de linha), "
 
@@ -31,6 +30,9 @@ msgstr "Resumo"
 
 msgid "Add a file"
 msgstr "Adicionar um arquivo"
+
+msgid "Add element"
+msgstr ""
 
 msgid "Add new document style"
 msgstr "Adicionar novo estilo de documento"
@@ -70,6 +72,9 @@ msgstr "Idiomas disponíveis"
 
 msgid "Available Tags"
 msgstr "Tags disponíveis"
+
+msgid "Basic information"
+msgstr ""
 
 msgid "Bibliography block"
 msgstr "Bloco de bibliografia"
@@ -191,9 +196,6 @@ msgstr "Download selecionado como FIDUSTEMPLATE"
 msgid "Editors"
 msgstr "Editores"
 
-msgid "Element types"
-msgstr "Tipos de elementos"
-
 msgid "Else"
 msgstr "Outro"
 
@@ -302,6 +304,9 @@ msgstr "Inserir coluna depois"
 msgid "Insert column before"
 msgstr "Inserir coluna antes"
 
+msgid "Insert part after this one"
+msgstr ""
+
 msgid "Insert row after"
 msgstr "Inserir linha depois"
 
@@ -365,8 +370,8 @@ msgstr "Métodos/Metodologia/Procedimentos"
 msgid "Missing tags"
 msgstr "Tags ausentes"
 
-msgid "Namelist"
-msgstr "Lista de nomes"
+msgid "Name list"
+msgstr ""
 
 msgid "None"
 msgstr "Nenhum"
@@ -386,6 +391,9 @@ msgstr "Opcional, não mostrado por padrão"
 msgid "Optional, shown by default"
 msgstr "Opcional, mostrado por padrão"
 
+msgid "Options"
+msgstr ""
+
 msgid "Ordered list"
 msgstr "Lista ordenada"
 
@@ -404,8 +412,8 @@ msgstr "Resultados/Declaração de Constatações"
 msgid "Reviewers"
 msgstr "Revisores"
 
-msgid "Richtext"
-msgstr "Texto rico"
+msgid "Rich text"
+msgstr ""
 
 msgid "Save"
 msgstr "Salvar"
@@ -424,6 +432,9 @@ msgstr "Separador"
 
 msgid "Setting"
 msgstr "Contexto"
+
+msgid "Settings/value"
+msgstr ""
 
 msgid "Slug"
 msgstr "Lesma"
@@ -464,6 +475,9 @@ msgstr "Sintaxe: %s"
 msgid "Table"
 msgstr "Mesa"
 
+msgid "Table of contents"
+msgstr ""
+
 msgid "Table of Contents"
 msgstr "Índice"
 
@@ -492,11 +506,9 @@ msgid "The uploaded file does not appear to be a Fidus Writer file."
 msgstr "O arquivo carregado não parece ser um arquivo Fidus Writer.\""
 
 msgid "The uploaded file does not appear to be a Fidus Writer Template file."
-msgstr ""
-"\"O arquivo carregado não parece ser um arquivo de modelo do Fidus Writer.\""
+msgstr "\"O arquivo carregado não parece ser um arquivo de modelo do Fidus Writer.\""
 
-msgid ""
-"The uploaded file does not appear to be of the version used on this server: "
+msgid "The uploaded file does not appear to be of the version used on this server: "
 msgstr "O arquivo enviado não parece ser da versão usada neste servidor: "
 
 msgid "Title"
@@ -542,5 +554,5 @@ msgid "Value"
 msgstr "Valor"
 
 msgid "You need to upload a template file in ODT or DOCX format."
-msgstr ""
-"Você precisa fazer upload de um arquivo de modelo no formato ODT ou DOCX."
+msgstr "Você precisa fazer upload de um arquivo de modelo no formato ODT ou DOCX."
+

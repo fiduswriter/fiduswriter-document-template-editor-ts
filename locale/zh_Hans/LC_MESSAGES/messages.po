@@ -4,10 +4,9 @@
 #
 msgid ""
 msgstr ""
-"Language: zh_Hans\n"
 "Content-Type: text/plain; charset=UTF-8\n"
+"Language: zh_Hans\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-
 msgid "(comma+line break), "
 msgstr "（逗号+换行符）， "
 
@@ -31,6 +30,9 @@ msgstr "抽象的"
 
 msgid "Add a file"
 msgstr "添加文件"
+
+msgid "Add element"
+msgstr ""
 
 msgid "Add new document style"
 msgstr "添加新文档样式"
@@ -70,6 +72,9 @@ msgstr "可用语言"
 
 msgid "Available Tags"
 msgstr "可用标签"
+
+msgid "Basic information"
+msgstr ""
 
 msgid "Bibliography block"
 msgstr "参考书目块"
@@ -191,9 +196,6 @@ msgstr "下载选择为 FIDUSTEMPLATE"
 msgid "Editors"
 msgstr "编辑"
 
-msgid "Element types"
-msgstr "元素类型"
-
 msgid "Else"
 msgstr "别的"
 
@@ -302,6 +304,9 @@ msgstr "之后插入列"
 msgid "Insert column before"
 msgstr "在前面插入列"
 
+msgid "Insert part after this one"
+msgstr ""
+
 msgid "Insert row after"
 msgstr "之后插入行"
 
@@ -365,8 +370,8 @@ msgstr "方法/方法论/程序"
 msgid "Missing tags"
 msgstr "缺少标签"
 
-msgid "Namelist"
-msgstr "名单"
+msgid "Name list"
+msgstr ""
 
 msgid "None"
 msgstr "没有任何"
@@ -386,6 +391,9 @@ msgstr "可选，默认不显示"
 msgid "Optional, shown by default"
 msgstr "可选，默认显示"
 
+msgid "Options"
+msgstr ""
+
 msgid "Ordered list"
 msgstr "有序列表"
 
@@ -404,8 +412,8 @@ msgstr "结果/调查结果声明"
 msgid "Reviewers"
 msgstr "审稿人"
 
-msgid "Richtext"
-msgstr "富文本"
+msgid "Rich text"
+msgstr ""
 
 msgid "Save"
 msgstr "保存"
@@ -424,6 +432,9 @@ msgstr "分离器"
 
 msgid "Setting"
 msgstr "环境"
+
+msgid "Settings/value"
+msgstr ""
 
 msgid "Slug"
 msgstr "别名"
@@ -464,6 +475,9 @@ msgstr "语法：%s"
 msgid "Table"
 msgstr "表格"
 
+msgid "Table of contents"
+msgstr ""
+
 msgid "Table of Contents"
 msgstr "目录"
 
@@ -494,8 +508,7 @@ msgstr "上传的文件似乎不是 Fidus Writer 文件。\""
 msgid "The uploaded file does not appear to be a Fidus Writer Template file."
 msgstr "上传的文件似乎不是 Fidus Writer 模板文件。\""
 
-msgid ""
-"The uploaded file does not appear to be of the version used on this server: "
+msgid "The uploaded file does not appear to be of the version used on this server: "
 msgstr "上传的文件似乎不是该服务器上使用的版本： "
 
 msgid "Title"
@@ -542,3 +555,4 @@ msgstr "价值"
 
 msgid "You need to upload a template file in ODT or DOCX format."
 msgstr "您需要上传ODT或DOCX格式的模板文件。"
+
