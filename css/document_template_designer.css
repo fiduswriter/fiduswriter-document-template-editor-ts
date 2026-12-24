@@ -109,13 +109,16 @@
     display: none !important;
 }
 
-/* Each part is a rounded light-grey card (boards 62/63). */
+/* Each part is a rounded light-grey card (boards 62/63). The fill alone
+   contrasts too little with the white page to mark the card edges, so the
+   outline uses the strong border token, the only border color that passes
+   the 3:1 non-text contrast rule (see fwtoolkit/css/tokens.css). */
 .doc-part-block {
     position: relative;
     background-color: var(--fw-surface-2, #f0f0f0);
     border-radius: 22px;
     padding: 22px 28px 26px;
-    border: 0 none;
+    border: 1px solid var(--fw-border-strong, #8c8c8c);
 }
 
 .doc-part-block.fixed {
