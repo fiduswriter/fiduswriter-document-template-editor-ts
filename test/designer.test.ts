@@ -155,16 +155,54 @@ beforeEach(() => {
 })
 
 describe("DocumentTemplateDesigner structure cards", () => {
-    test("the fixed title card is not draggable and has no grip", () => {
+    test("the fixed title card is not draggable and offers only insert-after", () => {
         const {dom} = createDesigner()
         const fixed = dom.querySelector(".doc-part-block.fixed")!
 
         expect(fixed.querySelector(".drag-handle")).toBeNull()
         expect(fixed.querySelector(".part-card-actions")).toBeNull()
+        expect(fixed.querySelector(".delete-part")).toBeNull()
+        expect(fixed.querySelector(".insert-part-after")).not.toBeNull()
 
         const sortable = toContainerSortable()
         expect(sortable.options.draggable).toBe(".doc-part-block:not(.fixed)")
         expect(sortable.options.filter).toBe(".fixed")
+    })
+
+    test("cards use the design-5 field boxes, green side actions and title labels", () => {
+        const {dom} = createDesigner()
+        const card = dom.querySelector(
+            ".to-container .doc-part-block:not(.fixed)"
+        )!
+        expect(card.querySelector(".doc-part-title")?.textContent).toContain(
+            "Heading"
+        )
+        expect(card.querySelectorAll(".doc-part-field")).toHaveLength(2)
+        expect(card.querySelector(".doc-part-field .id")).not.toBeNull()
+        expect(card.querySelector(".doc-part-field .title")).not.toBeNull()
+        expect(
+            card.querySelector(".doc-part-side-actions .insert-part-after")
+        ).not.toBeNull()
+        expect(
+            card.querySelector(".doc-part-side-actions .delete-part")
+        ).not.toBeNull()
+    })
+
+    test("the fixed title card's insert-after adds a part directly after it", () => {
+        const {dom} = createDesigner()
+        const fixed = dom.querySelector(".to-container .doc-part-block.fixed")!
+        const addMenu = dom.querySelector(".add-part-pulldown")!
+
+        click(fixed.querySelector(".insert-part-after")!)
+        click(
+            addMenu.querySelector('.add-part-item[data-type="richtext_part"]')!
+        )
+
+        const cards = Array.from(
+            dom.querySelectorAll(".to-container .doc-part-block")
+        )
+        expect(cards[0].classList.contains("fixed")).toBe(true)
+        expect(cards[1].getAttribute("data-type")).toBe("richtext_part")
     })
 
     test("other cards are dragged by their grip, not by the header", () => {

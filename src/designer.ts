@@ -66,7 +66,8 @@ export interface DesignerOptions {
     /**
      * Whether to render the designer as three tabs ("Basic information",
      * "Document structure", "Settings/value") instead of one long form.
-     * Defaults to `false`; the Django admin uses the inline form.
+     * Defaults to `true`: hosts render the designer as a regular page with
+     * tabs, both in the SPA and in the Django admin.
      */
     tabs?: boolean
     /**
@@ -118,7 +119,7 @@ export class DocumentTemplateDesigner {
         this.dom = dom
         this.documentTemplateApi = documentTemplateApi
         this.manageStylesAndTemplates = options.manageStylesAndTemplates ?? true
-        this.tabs = options.tabs ?? false
+        this.tabs = options.tabs ?? true
         this.onChange = options.onChange
 
         this.editors = []
@@ -187,11 +188,9 @@ export class DocumentTemplateDesigner {
 
     /**
      * Turn each structure card into a design-5 card: a drag handle, the part
-     * name, and an ellipsis menu holding Configure and (for non-fixed parts)
-     * Delete. The original inline "Configure" link is hidden via CSS.
-     *
-     * The fixed Title card is neither draggable nor configurable, so it gets
-     * neither a grip nor a menu.
+     * name, the ellipsis menu and the green side actions used by boards
+     * 62/63 (insert-after "+" and delete trash). The original inline
+     * "Configure" link is hidden via CSS.
      */
     decoratePartBlocks() {
         this.dom
@@ -203,40 +202,42 @@ export class DocumentTemplateDesigner {
                 if (!header) {
                     return
                 }
-                if (block.classList.contains("fixed")) {
-                    return
+                const fixed = block.classList.contains("fixed")
+                if (!fixed) {
+                    this.addDragHandle(header)
+                    if (!header.querySelector(".part-card-actions")) {
+                        const actions = document.createElement("div")
+                        actions.className = "part-card-actions"
+                        // Only parts with a settings panel (`.attrs`) can be
+                        // configured. The separator has none.
+                        const configurable = Boolean(
+                            block.querySelector(".attrs")
+                        )
+                        actions.innerHTML = `<button type="button" class="part-menu-button" aria-haspopup="true" aria-expanded="false" aria-label="${gettext("Options")}"><i class="fa-solid fa-ellipsis-vertical"></i></button>
+                                <div class="fw-pulldown part-menu"><ul>
+                                    ${
+                                        configurable
+                                            ? `<li><span class="fw-pulldown-item configure"><i class="fa-solid fa-sliders"></i> ${gettext("Configure")}</span></li>`
+                                            : ""
+                                    }
+                                    <li><span class="fw-pulldown-item delete-part"><i class="fa-solid fa-trash"></i> ${gettext("Delete")}</span></li>
+                                </ul></div>`
+                        header.appendChild(actions)
+                    }
                 }
-                this.addDragHandle(header)
-                if (header.querySelector(".part-card-actions")) {
-                    return
-                }
-                const actions = document.createElement("div")
-                actions.className = "part-card-actions"
-                // Only parts with a settings panel (`.attrs`) can be
-                // configured. The separator has none.
-                const configurable = Boolean(block.querySelector(".attrs"))
-                actions.innerHTML = `<button type="button" class="part-menu-button" aria-haspopup="true" aria-expanded="false" aria-label="${gettext("Options")}"><i class="fa-solid fa-ellipsis-vertical"></i></button>
-                        <div class="fw-pulldown part-menu"><ul>
-                            ${
-                                configurable
-                                    ? `<li><span class="fw-pulldown-item configure"><i class="fa-solid fa-sliders"></i> ${gettext("Configure")}</span></li>`
-                                    : ""
-                            }
-                            <li><span class="fw-pulldown-item delete-part"><i class="fa-solid fa-trash"></i> ${gettext("Delete")}</span></li>
-                        </ul></div>`
-                header.appendChild(actions)
-                // Design 5 (board 62): a circular "+" after each card
-                // inserts a new part after this one.
-                if (!block.querySelector(".insert-part-after")) {
-                    const insertBtn = document.createElement("span")
-                    insertBtn.className = "insert-part-after"
-                    insertBtn.setAttribute(
-                        "aria-label",
-                        gettext("Insert part after this one")
-                    )
-                    insertBtn.innerHTML =
-                        '<i class="fa-solid fa-circle-plus"></i>'
-                    block.appendChild(insertBtn)
+                // Design 5 (boards 62/63): the green "+" and trash actions
+                // sit to the right of each card, outside the grey card. The
+                // obligatory fixed title card only gets the insert-after "+".
+                if (!block.querySelector(".doc-part-side-actions")) {
+                    const sideActions = document.createElement("div")
+                    sideActions.className = "doc-part-side-actions"
+                    sideActions.innerHTML = `<button type="button" class="insert-part-after" aria-haspopup="true" aria-expanded="false" aria-label="${gettext("Insert part after this one")}" title="${gettext("Insert part after this one")}"><i class="fa-solid fa-circle-plus"></i></button>${
+                        fixed
+                            ? ""
+                            : `
+                        <button type="button" class="delete-part-button delete-part" aria-label="${gettext("Delete")}" title="${gettext("Delete")}"><i class="fa-solid fa-trash"></i></button>`
+                    }`
+                    block.appendChild(sideActions)
                 }
             })
     }
@@ -695,7 +696,30 @@ export class DocumentTemplateDesigner {
                 ".part-menu-button, .add-part-button"
             )
             button?.setAttribute("aria-expanded", "false")
+            this.dom
+                .querySelectorAll('.insert-part-after[aria-expanded="true"]')
+                .forEach(btn => btn.setAttribute("aria-expanded", "false"))
         })
+    }
+
+    /** Position the add-part menu below the button that opened it. */
+    positionAddMenu(anchor: HTMLElement) {
+        const menu = this.dom.querySelector(
+            ".add-part-pulldown"
+        ) as HTMLElement | null
+        if (!menu) {
+            return
+        }
+        const rect = anchor.getBoundingClientRect()
+        const menuWidth = menu.offsetWidth || 200
+        const viewportWidth = window.innerWidth || 1024
+        menu.style.position = "fixed"
+        menu.style.right = "auto"
+        menu.style.left = `${Math.max(
+            8,
+            Math.min(rect.left, viewportWidth - menuWidth - 8)
+        )}px`
+        menu.style.top = `${rect.bottom + 6}px`
     }
 
     /**
@@ -977,6 +1001,7 @@ export class DocumentTemplateDesigner {
                 case findTarget(event, ".add-part-button", el):
                     event.preventDefault()
                     this.insertAfterAnchor = null
+                    this.positionAddMenu(el.target as HTMLElement)
                     this.openMenu(
                         this.dom.querySelector(".add-part-pulldown") as Element
                     )
@@ -986,6 +1011,7 @@ export class DocumentTemplateDesigner {
                     this.insertAfterAnchor = el.target!.closest(
                         ".doc-part-block"
                     ) as HTMLElement
+                    this.positionAddMenu(el.target as HTMLElement)
                     this.openMenu(
                         this.dom.querySelector(".add-part-pulldown") as Element
                     )

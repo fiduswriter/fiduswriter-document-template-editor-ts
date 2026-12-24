@@ -118,11 +118,13 @@ export class DocumentTemplateAdmin {
             this.id,
             this.titleInput.value,
             JSON.parse((this.contentTextarea as HTMLTextAreaElement).value),
-            ((this.templateExtras as TemplateExtras).document_styles ||
-                []) as DocumentStyle[],
+            (this.templateExtras
+                ? (this.templateExtras as TemplateExtras).document_styles || []
+                : []) as DocumentStyle[],
             this.citationStyles as Record<string, string>,
-            ((this.templateExtras as TemplateExtras).export_templates ||
-                []) as ExportTemplate[],
+            (this.templateExtras
+                ? (this.templateExtras as TemplateExtras).export_templates || []
+                : []) as ExportTemplate[],
             document.getElementById("template-editor") as HTMLElement,
             this.documentTemplateApi,
             // The admin has no dialog chrome, so the designer renders its

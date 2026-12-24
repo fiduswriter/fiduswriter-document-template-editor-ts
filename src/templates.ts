@@ -173,15 +173,21 @@ const headingTemplate = ({
 }: Partial<HeadingPartAttrs>) =>
     `<div class="doc-part-block" data-type="heading_part">
     <div class="doc-part-header">
-        ${gettext("Heading")}
+        <span class="doc-part-title">${gettext("Heading")}</span>
         <ul class="object-tools right">
             <li>
                 <span class="link configure">${gettext("Configure")}</span>
             </li>
         </ul>
-        <div class="label">
-            ${gettext("ID")} <input type="text" class="id fw-inline" value="${escapeText(id)}">
-            ${gettext("Title")} <input type="text" class="title fw-inline" value="${escapeText(title || "")}">
+        <div class="doc-part-fields">
+            <div class="doc-part-field">
+                <input type="text" class="id fw-inline" value="${escapeText(id)}" placeholder=" " aria-label="${gettext("ID")}">
+                <span class="doc-part-field-label">${gettext("ID")}</span>
+            </div>
+            <div class="doc-part-field">
+                <input type="text" class="title fw-inline" value="${escapeText(title || "")}" placeholder=" " aria-label="${gettext("Title")}">
+                <span class="doc-part-field-label">${gettext("Title")}</span>
+            </div>
         </div>
     </div>
     <div class="attrs hidden">
@@ -264,15 +270,21 @@ const contributorsTemplate = ({
 }: Partial<PartAttrs>) =>
     `<div class="doc-part-block" data-type="contributors_part">
     <div class="doc-part-header">
-        ${gettext("Name list")}
+        <span class="doc-part-title">${gettext("Name list")}</span>
         <ul class="object-tools right">
             <li>
                 <span class="link configure">${gettext("Configure")}</span>
             </li>
         </ul>
-        <div class="label">
-            ${gettext("ID")} <input type="text" class="id fw-inline" value="${escapeText(id)}">
-            ${gettext("Title")} <input type="text" class="title fw-inline" value="${escapeText(title || "")}">
+        <div class="doc-part-fields">
+            <div class="doc-part-field">
+                <input type="text" class="id fw-inline" value="${escapeText(id)}" placeholder=" " aria-label="${gettext("ID")}">
+                <span class="doc-part-field-label">${gettext("ID")}</span>
+            </div>
+            <div class="doc-part-field">
+                <input type="text" class="title fw-inline" value="${escapeText(title || "")}" placeholder=" " aria-label="${gettext("Title")}">
+                <span class="doc-part-field-label">${gettext("Title")}</span>
+            </div>
         </div>
     </div>
     <div class="attrs hidden">
@@ -341,15 +353,21 @@ const richtextTemplate = ({
 }: Partial<RichtextPartAttrs>) =>
     `<div class="doc-part-block" data-type="richtext_part">
     <div class="doc-part-header">
-        ${gettext("Rich text")}
+        <span class="doc-part-title">${gettext("Rich text")}</span>
         <ul class="object-tools right">
             <li>
                 <span class="link configure">${gettext("Configure")}</span>
             </li>
         </ul>
-        <div class="label">
-            ${gettext("ID")} <input type="text" class="id fw-inline" value="${escapeText(id)}">
-            ${gettext("Title")} <input type="text" class="title fw-inline" value="${escapeText(title || "")}">
+        <div class="doc-part-fields">
+            <div class="doc-part-field">
+                <input type="text" class="id fw-inline" value="${escapeText(id)}" placeholder=" " aria-label="${gettext("ID")}">
+                <span class="doc-part-field-label">${gettext("ID")}</span>
+            </div>
+            <div class="doc-part-field">
+                <input type="text" class="title fw-inline" value="${escapeText(title || "")}" placeholder=" " aria-label="${gettext("Title")}">
+                <span class="doc-part-field-label">${gettext("Title")}</span>
+            </div>
         </div>
     </div>
     <div class="attrs hidden">
@@ -407,9 +425,12 @@ const richtextTemplate = ({
 const separatorTemplate = ({id = ""}: {id?: string}) =>
     `<div class="doc-part-block" data-type="separator_part">
     <div class="doc-part-header">
-        ${gettext("Separator")}
-        <div class="label">
-            ${gettext("ID")} <input type="text" class="id fw-inline" value="${escapeText(id)}">
+        <span class="doc-part-title">${gettext("Separator")}</span>
+        <div class="doc-part-fields">
+            <div class="doc-part-field">
+                <input type="text" class="id fw-inline" value="${escapeText(id)}" placeholder=" " aria-label="${gettext("ID")}">
+                <span class="doc-part-field-label">${gettext("ID")}</span>
+            </div>
         </div>
     </div>
 </div>`
@@ -424,15 +445,21 @@ const tagsTemplate = ({
 }: Partial<PartAttrs>) =>
     `<div class="doc-part-block" data-type="tags_part">
     <div class="doc-part-header">
-        ${gettext("Tags")}
+        <span class="doc-part-title">${gettext("Tags")}</span>
         <ul class="object-tools right">
             <li>
                 <span class="link configure">${gettext("Configure")}</span>
             </li>
         </ul>
-        <div class="label">
-            ${gettext("ID")} <input type="text" class="id fw-inline" value="${escapeText(id)}">
-            ${gettext("Title")} <input type="text" class="title fw-inline" value="${escapeText(title || "")}">
+        <div class="doc-part-fields">
+            <div class="doc-part-field">
+                <input type="text" class="id fw-inline" value="${escapeText(id)}" placeholder=" " aria-label="${gettext("ID")}">
+                <span class="doc-part-field-label">${gettext("ID")}</span>
+            </div>
+            <div class="doc-part-field">
+                <input type="text" class="title fw-inline" value="${escapeText(title || "")}" placeholder=" " aria-label="${gettext("Title")}">
+                <span class="doc-part-field-label">${gettext("Title")}</span>
+            </div>
         </div>
     </div>
     <div class="attrs hidden">
@@ -497,15 +524,21 @@ const tableTemplate = ({
 }: Partial<TablePartAttrs>) =>
     `<div class="doc-part-block" data-type="table_part">
     <div class="doc-part-header">
-        ${gettext("Table")}
+        <span class="doc-part-title">${gettext("Table")}</span>
         <ul class="object-tools right">
             <li>
                 <span class="link configure">${gettext("Configure")}</span>
             </li>
         </ul>
-        <div class="label">
-            ${gettext("ID")} <input type="text" class="id fw-inline" value="${escapeText(id)}">
-            ${gettext("Title")} <input type="text" class="title fw-inline" value="${escapeText(title || "")}">
+        <div class="doc-part-fields">
+            <div class="doc-part-field">
+                <input type="text" class="id fw-inline" value="${escapeText(id)}" placeholder=" " aria-label="${gettext("ID")}">
+                <span class="doc-part-field-label">${gettext("ID")}</span>
+            </div>
+            <div class="doc-part-field">
+                <input type="text" class="title fw-inline" value="${escapeText(title || "")}" placeholder=" " aria-label="${gettext("Title")}">
+                <span class="doc-part-field-label">${gettext("Title")}</span>
+            </div>
         </div>
     </div>
     <div class="attrs hidden">
@@ -552,15 +585,21 @@ const tocTemplate = ({
 }: Partial<PartAttrs>) =>
     `<div class="doc-part-block" data-type="table_of_contents">
     <div class="doc-part-header">
-        ${gettext("Table of Contents")}
+        <span class="doc-part-title">${gettext("Table of Contents")}</span>
         <ul class="object-tools right">
             <li>
                 <span class="link configure">${gettext("Configure")}</span>
             </li>
         </ul>
-        <div class="label">
-            ${gettext("ID")} <input type="text" class="id fw-inline" value="${escapeText(id)}">
-            ${gettext("Title")} <input type="text" class="title fw-inline" value="${escapeText(title || "")}">
+        <div class="doc-part-fields">
+            <div class="doc-part-field">
+                <input type="text" class="id fw-inline" value="${escapeText(id)}" placeholder=" " aria-label="${gettext("ID")}">
+                <span class="doc-part-field-label">${gettext("ID")}</span>
+            </div>
+            <div class="doc-part-field">
+                <input type="text" class="title fw-inline" value="${escapeText(title || "")}" placeholder=" " aria-label="${gettext("Title")}">
+                <span class="doc-part-field-label">${gettext("Title")}</span>
+            </div>
         </div>
     </div>
     <div class="attrs hidden">
@@ -921,25 +960,10 @@ export const basisSection = ({
 /**
  * The "Document structure" tab: the part cards and the element palette.
  */
-export const structureSection = ({value}: {value: DocumentTemplateValue}) =>
-    `<div class="document-structure">
-        <div class="doc-structure-toolbar">
-            <span class="doc-structure-heading">${gettext("Document structure")}</span>
-            <div class="add-part-menu">
-                <button type="button" class="add-part-button" aria-haspopup="true" aria-expanded="false">
-                    <i class="fa-solid fa-plus"></i> ${gettext("Add element")}
-                </button>
-                <div class="fw-pulldown add-part-pulldown"><ul>
-                    <li><span class="fw-pulldown-item add-part-item" data-type="heading_part">${gettext("Heading")}</span></li>
-                    <li><span class="fw-pulldown-item add-part-item" data-type="contributors_part">${gettext("Name list")}</span></li>
-                    <li><span class="fw-pulldown-item add-part-item" data-type="richtext_part">${gettext("Rich text")}</span></li>
-                    <li><span class="fw-pulldown-item add-part-item" data-type="tags_part">${gettext("Keywords")}</span></li>
-                    <li><span class="fw-pulldown-item add-part-item" data-type="table_part">${gettext("Table")}</span></li>
-                    <li><span class="fw-pulldown-item add-part-item" data-type="table_of_contents">${gettext("Table of contents")}</span></li>
-                    <li><span class="fw-pulldown-item add-part-item" data-type="separator_part">${gettext("Separator")}</span></li>
-                </ul></div>
-            </div>
-        </div>
+export const structureSection = ({value}: {value: DocumentTemplateValue}) => {
+    const parts = (value.content || []).filter(part => part.type !== "title")
+    const hasParts = parts.length > 0
+    return `<div class="document-structure">
         <div class="from-container">
             ${headingTemplate({})}
             ${contributorsTemplate({})}
@@ -953,13 +977,30 @@ export const structureSection = ({value}: {value: DocumentTemplateValue}) =>
             <div class="to-container">
                 <div class="doc-part-block fixed" data-type="initial">
                     <div class="doc-part-header">
-                        ${gettext("Title")}
+                        <span class="doc-part-title">${gettext("Title")}</span>
                     </div>
                 </div>
                 ${templateEditorValueTemplate({content: value.content || []})}
             </div>
         </div>
+        <div class="doc-structure-add${hasParts ? " doc-structure-add--with-parts" : ""}">
+            <div class="add-part-menu">
+                <button type="button" class="add-part-button" aria-haspopup="true" aria-expanded="false"${hasParts ? " hidden" : ""}>
+                    <i class="fa-solid fa-circle-plus"></i> ${gettext("Add element")}
+                </button>
+                <div class="fw-pulldown add-part-pulldown"><ul>
+                    <li><span class="fw-pulldown-item add-part-item" data-type="heading_part">${gettext("Heading")}</span></li>
+                    <li><span class="fw-pulldown-item add-part-item" data-type="contributors_part">${gettext("Name list")}</span></li>
+                    <li><span class="fw-pulldown-item add-part-item" data-type="richtext_part">${gettext("Rich text")}</span></li>
+                    <li><span class="fw-pulldown-item add-part-item" data-type="tags_part">${gettext("Keywords")}</span></li>
+                    <li><span class="fw-pulldown-item add-part-item" data-type="table_part">${gettext("Table")}</span></li>
+                    <li><span class="fw-pulldown-item add-part-item" data-type="table_of_contents">${gettext("Table of contents")}</span></li>
+                    <li><span class="fw-pulldown-item add-part-item" data-type="separator_part">${gettext("Separator")}</span></li>
+                </ul></div>
+            </div>
+        </div>
     </div>`
+}
 
 /**
  * The "Settings/value" tab: the template settings.
@@ -1154,10 +1195,10 @@ export const documentDesignerTabs = ({
 }
 
 /**
- * The designer without tabs.
+ * The designer without tabs (one long form).
  *
- * Kept for hosts that render the designer inline (the Django admin change
- * form).
+ * Kept for hosts that pass `tabs: false`; the default page rendering uses
+ * {@link documentDesignerTabs}.
  */
 export const documentDesignerTemplate = ({
     id,
